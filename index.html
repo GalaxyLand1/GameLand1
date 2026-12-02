@@ -70,6 +70,48 @@ main{
     display:block;
 }
 
+
+/* پس زمینه اختصاصی صفحه خانه GameLand */
+
+#home {
+    position: relative;
+    min-height: calc(100vh - 72px);
+    overflow: hidden;
+    border-radius: 22px;
+
+    background-image:
+        linear-gradient(
+            rgba(8, 10, 25, 0.48),
+            rgba(8, 10, 25, 0.72)
+        ),
+        url("images/gameland-bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* محتوای خانه روی تصویر قرار بگیرد */
+
+#home .hero {
+    position: relative;
+    z-index: 1;
+    padding-top: 110px;
+    padding-bottom: 110px;
+}
+
+/* خوانایی نوشته ها */
+
+#home .hero h1 {
+    color: white;
+    text-shadow: 0 3px 15px rgba(0,0,0,0.7);
+}
+
+#home .hero p {
+    color: #eeeeff;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+}
+
 .hero{
     text-align:center;
     padding:65px 15px 45px;
@@ -3453,8 +3495,8 @@ document.addEventListener('click', function(e) {
 const siteNotifications = [
     {
         title: "✨️ آخرین نسخه سایت",
-        message: "نسخه سایت : V1.0.4",
-        date: "۱۴۰۵/۰۷/۲۴"
+        message: "نسخه سایت : V1.0.5",
+        date: "۱۴۰۵/۰۹/۱۱"
     },
     {
         title: "⚙️ رفع باگ ها",
@@ -3463,8 +3505,8 @@ const siteNotifications = [
     },
     {
         title: "✏️ تغییرات سایت",
-        message: "اضافه شدن دکمه دانلود برنامه و ساخته شدن برنامه از سایت ، اضافه شدن دکمه راهنمای سایت",
-        date: "۱۴۰۵/۰۷/۲۴"
+        message: "اضافه شدن عکس پس زمینه با تم بازی های قدیمی فقط برای بخش خانه",
+        date: "۱۴۰۵/۰۹/۱۱"
     }
 ];
 
@@ -3520,4 +3562,4 @@ renderNotifications();
 </script>
 
 </body>
-</html>
+    </html>
