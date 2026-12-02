@@ -107,6 +107,116 @@ main{
     text-shadow: 0 2px 8px rgba(0,0,0,0.8);
 }
 
+/* تیتر اصلی GameLand */
+#home .hero h1 {
+    color: #ff65d5;
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: 1px;
+
+    text-shadow:
+        0 0 5px #ff65d5,
+        0 0 12px #ff2bc2,
+        0 0 25px #ff00aa,
+        0 0 45px rgba(255, 0, 170, 0.8);
+
+    animation: neonTitle 2s ease-in-out infinite alternate;
+}
+
+/* کلمه GameLand */
+#home .hero h1 span {
+    color: #ff9b45;
+    text-shadow:
+        0 0 5px #ff9b45,
+        0 0 15px #ff7200,
+        0 0 30px #ff4500;
+}
+
+/* متن توضیحات */
+#home .hero p {
+    color: #ffd1a6;
+    font-size: 17px;
+    font-weight: 600;
+
+    text-shadow:
+        0 0 5px #ff9b45,
+        0 0 12px #ff7200,
+        0 0 22px rgba(255, 114, 0, 0.7);
+}
+
+/* حرکت ملایم نور تیتر */
+@keyframes neonTitle {
+    from {
+        filter: brightness(0.9);
+    }
+    to {
+        filter: brightness(1.3);
+    }
+}
+
+/* دکمه گرد شروع بازی */
+#home .start-game-btn {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 90px auto 20px;
+
+    background: radial-gradient(
+        circle,
+        #ff4545,
+        #c90020,
+        #780014
+    );
+
+    border: 3px solid #ff7777;
+    color: white;
+
+    font-size: 21px;
+    font-weight: 900;
+
+    box-shadow:
+        0 0 8px #ff3333,
+        0 0 20px #ff2222,
+        0 0 40px rgba(255, 0, 0, 0.8),
+        inset 0 0 15px rgba(255,255,255,0.3);
+
+    text-shadow: 0 0 10px white;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+
+/* افکت هنگام لمس یا حرکت موس */
+#home .start-game-btn:hover {
+    transform: scale(1.12);
+    box-shadow:
+        0 0 15px #ff3333,
+        0 0 35px #ff2222,
+        0 0 60px #ff0000;
+}
+
+/* نور دکمه‌ها با رنگ هماهنگ با خود دکمه */
+.page button,
+.page .btn {
+    color: white;
+    text-shadow: 0 0 5px currentColor;
+    box-shadow:
+        0 0 6px currentColor,
+        0 0 15px currentColor;
+    transition: 0.3s ease;
+}
+
+.page button:hover,
+.page .btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.2);
+}
 .hero{
     text-align:center;
     padding:65px 15px 45px;
@@ -510,23 +620,67 @@ footer{
     line-height: 1;
 }
 
-.bottom-nav .home-btn {
-    position: relative;
-}
-
-.bottom-nav .home-circle {
-    width: 76px;
-    height: 76px;
-    border-radius: 50%;
-    background: #e90055;
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 82px;
+    background: #111;
     display: flex;
+    justify-content: space-around;
     align-items: center;
-    justify-content: center;
-    font-size: 35px;
-    box-shadow: 0 0 22px #e9005566;
-    margin-top: -35px;
+    z-index: 9999;
+    border-top: 1px solid #333;
+    box-sizing: border-box;
+    padding: 5px 8px;
 }
 
+.bottom-nav .nav-item {
+    flex: 1;
+    height: 100%;
+    border: none;
+    background: transparent;
+    color: #888;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    font-size: 15px;
+    cursor: pointer;
+    border-radius: 12px;
+    margin: 4px;
+    transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bottom-nav .nav-icon {
+    font-size: 29px;
+    line-height: 1;
+}
+
+/* وقتی دکمه فعاله (تو اون بخش هستی) */
+.bottom-nav .nav-item.active {
+    color: #ffffff;
+    background: rgba(124, 92, 255, 0.18);
+    box-shadow:
+        0 0 8px rgba(124, 92, 255, 0.45),
+        inset 0 0 0 1px rgba(124, 92, 255, 0.5);
+}
+
+.bottom-nav .nav-item.active .nav-icon {
+    filter: drop-shadow(0 0 6px #7c5cff);
+}
+
+/* افکت ملایم وقتی موس روشه */
+.bottom-nav .nav-item:hover {
+    color: #ffffff;
+    background: rgba(124, 92, 255, 0.10);
+}
+
+main {
+    padding-bottom: 100px;
+}
 main {
     padding-bottom: 100px;
 }
@@ -702,7 +856,24 @@ main {
 
 <!-- دکمه دانلود برنامه -->
 <div id="appDownloadArea" style="position:fixed; top:14px; left:125px; z-index:10001;">
-    <button onclick="showDownload()" style="height:44px; padding:0 14px; border:1px solid #39345e; border-radius:14px; background:#17182f; color:white; font-family:Tahoma; font-size:13px; cursor:pointer;">
+    <button onclick="showDownload()" style="
+        height:44px;
+        padding:0 18px;
+        border:1px solid #7c5cff;
+        border-radius:14px;
+        background:linear-gradient(135deg,#7254ff,#9a65ff);
+        color:white;
+        font-family:Tahoma;
+        font-size:13px;
+        font-weight:bold;
+        cursor:pointer;
+        box-shadow:0 0 8px rgba(255,255,255,0.7), 0 0 18px rgba(255,255,255,0.4);
+        text-shadow:0 0 6px rgba(255,255,255,0.9);
+        transition:0.25s ease;
+    "
+    onmouseover="this.style.boxShadow='0 0 14px rgba(255,255,255,1), 0 0 28px rgba(255,255,255,0.7)'; this.style.transform='translateY(-2px)'"
+    onmouseout="this.style.boxShadow='0 0 8px rgba(255,255,255,0.7), 0 0 18px rgba(255,255,255,0.4)'; this.style.transform='translateY(0)'"
+    >
         دانلود برنامه
     </button>
 </div>
@@ -854,10 +1025,10 @@ Game<span>Land</span>
         <span>پروفایل</span>
     </button>
 
-    <button class="nav-item home-btn active" onclick="showPage('home',this)">
-        <span class="home-circle">🏠</span>
-        <span>خانه</span>
-    </button>
+<button class="nav-item active" onclick="showPage('home',this)">
+    <span class="nav-icon">🏠</span>
+    <span>خانه</span>
+</button>
 
     <button class="nav-item" onclick="showPage('games',this)">
         <span class="nav-icon">🎮</span>
@@ -882,8 +1053,8 @@ Game<span>Land</span>
 دنیایی از بازی‌های سرگرم‌کننده را همین‌جا تجربه کن.
 </p>
 
-<button class="btn" onclick="showPage('games')">
-شروع بازی
+<button class="btn start-game-btn" onclick="showPage('games')">
+    شروع
 </button>
 
 </div>
@@ -3490,8 +3661,8 @@ document.addEventListener('click', function(e) {
 const siteNotifications = [
     {
         title: "✨️ آخرین نسخه سایت",
-        message: "نسخه سایت : V1.0.4",
-        date: "۱۴۰۵/۰۷/۲۴"
+        message: "نسخه سایت : V1.0.5",
+        date: "۱۴۰۵/۰۹/۱۱"
     },
     {
         title: "⚙️ رفع باگ ها",
@@ -3500,8 +3671,8 @@ const siteNotifications = [
     },
     {
         title: "✏️ تغییرات سایت",
-        message: "اضافه شدن دکمه دانلود برنامه و ساخته شدن برنامه از سایت ، اضافه شدن دکمه راهنمای سایت",
-        date: "۱۴۰۵/۰۷/۲۴"
+        message: "اضافه شدن عکس پس زمینه به بخش خانه ، تغییر متن های بخش خانه ، اضافه شدن نور پشت دکمه ها برای بیشتر دکمه های سایت ، بهتر کردن نوع و کیفیت دکمه ها",
+        date: "۱۴۰۵/۰۹/۱۱"
     }
 ];
 
@@ -3557,4 +3728,4 @@ renderNotifications();
 </script>
 
 </body>
-</html>
+    </html>
