@@ -66,49 +66,44 @@ main{
     padding:45px 0;
 }
 
-.page.active{
-    display:block;
+.page {
+    display: none;
+    padding: 45px 0;
 }
 
+.page.active {
+    display: block;
+}
 
-/* پس زمینه اختصاصی صفحه خانه GameLand */
-
+/* پس زمینه صفحه خانه */
 #home {
     position: relative;
     min-height: calc(100vh - 72px);
-    overflow: hidden;
     border-radius: 22px;
 
-    background-image:
+    background:
         linear-gradient(
-            rgba(8, 10, 25, 0.48),
-            rgba(8, 10, 25, 0.72)
+            rgba(8, 10, 25, 0.35),
+            rgba(8, 10, 25, 0.65)
         ),
-        url("images/gameland-bg.jpg");
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+        url("images/gameland-bg.jpg") center center / cover no-repeat;
 }
 
-/* محتوای خانه روی تصویر قرار بگیرد */
-
+/* محتوای خانه */
 #home .hero {
     position: relative;
-    z-index: 1;
-    padding-top: 110px;
-    padding-bottom: 110px;
+    text-align: center;
+    padding: 110px 15px;
 }
 
-/* خوانایی نوشته ها */
-
+/* نوشته ها */
 #home .hero h1 {
     color: white;
     text-shadow: 0 3px 15px rgba(0,0,0,0.7);
 }
 
 #home .hero p {
-    color: #eeeeff;
+    color: white;
     text-shadow: 0 2px 8px rgba(0,0,0,0.8);
 }
 
@@ -3495,8 +3490,8 @@ document.addEventListener('click', function(e) {
 const siteNotifications = [
     {
         title: "✨️ آخرین نسخه سایت",
-        message: "نسخه سایت : V1.0.5",
-        date: "۱۴۰۵/۰۹/۱۱"
+        message: "نسخه سایت : V1.0.4",
+        date: "۱۴۰۵/۰۷/۲۴"
     },
     {
         title: "⚙️ رفع باگ ها",
@@ -3505,8 +3500,8 @@ const siteNotifications = [
     },
     {
         title: "✏️ تغییرات سایت",
-        message: "اضافه شدن عکس پس زمینه با تم بازی های قدیمی فقط برای بخش خانه",
-        date: "۱۴۰۵/۰۹/۱۱"
+        message: "اضافه شدن دکمه دانلود برنامه و ساخته شدن برنامه از سایت ، اضافه شدن دکمه راهنمای سایت",
+        date: "۱۴۰۵/۰۷/۲۴"
     }
 ];
 
@@ -3562,4 +3557,4 @@ renderNotifications();
 </script>
 
 </body>
-    </html>
+</html>
