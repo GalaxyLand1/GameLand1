@@ -1227,8 +1227,12 @@ placeholder="عدد را وارد کن"
 
 <br>
 
-<button class="btn" onclick="makeGuess()">
+<button class="btn" id="guessSubmitBtn" onclick="makeGuess()">
 حدس بزن
+</button>
+
+<button class="btn hidden" id="guessRestartBtn" onclick="startGuess()">
+🔄 شروع دوباره
 </button>
 
 <div id="guessResult" class="result"></div>
@@ -1291,10 +1295,11 @@ class="ttt-win-line"
 <div class="center">
 
 <button
-class="btn secondary"
+class="btn secondary hidden"
+id="tttRestartBtn"
 onclick="startTTT(tttBot)"
 >
-شروع دوباره
+🔄 شروع دوباره
 </button>
 
 </div>
@@ -1524,17 +1529,6 @@ onclick="checkMathAnswer()"
 id="mathMessage"
 class="result center"
 ></div>
-
-<div class="center">
-
-<button
-class="btn secondary"
-onclick="mathBack()"
->
-🔙 بازگشت به بازی‌ها
-</button>
-
-</div>
 
 </div>
 
@@ -1820,106 +1814,104 @@ let guessAttempts=10;
 
 function resetGuess(){
 
-document.getElementById('guessArea')
-.classList.add('hidden');
+    document.getElementById('guessArea')
+    .classList.add('hidden');
 
-document.getElementById('guessResult')
-.innerHTML='';
+    document.getElementById('guessResult')
+    .innerHTML = '';
 
-document.getElementById('guessInput')
-.value='';
+    document.getElementById('guessInput')
+    .value = '';
 
+    // دکمه حدس زدن رو نشون بده، دکمه شروع دوباره رو مخفی کن
+    document.getElementById('guessSubmitBtn')
+    .classList.remove('hidden');
+
+    document.getElementById('guessRestartBtn')
+    .classList.add('hidden');
 }
 
 function startGuess(){
 
-guessMode=1;
+    guessMode = 1;
 
-secretNumber=
-Math.floor(Math.random()*100)+1;
+    secretNumber = Math.floor(Math.random() * 100) + 1;
 
-guessAttempts=10;
+    guessAttempts = 10;
 
-document.getElementById('guessArea')
-.classList.remove('hidden');
+    document.getElementById('guessArea')
+    .classList.remove('hidden');
 
-document.getElementById('guessInfo')
-.innerText=
-'🤖 یک عدد بین ۱ تا ۱۰۰ را حدس بزن و با ربات بازی کن.';
+    document.getElementById('guessInfo')
+    .innerText = '🤖 یک عدد بین ۱ تا ۱۰۰ را حدس بزن و با ربات بازی کن.';
 
-document.getElementById('guessResult')
-.innerText='';
+    document.getElementById('guessResult')
+    .innerText = '';
 
+    document.getElementById('guessInput')
+    .value = '';
+
+    // دکمه حدس زدن رو نشون بده، دکمه شروع دوباره رو مخفی کن
+    document.getElementById('guessSubmitBtn')
+    .classList.remove('hidden');
+
+    document.getElementById('guessRestartBtn')
+    .classList.add('hidden');
 }
 
 function makeGuess(){
 
-const value=
-Number(
-document.getElementById('guessInput').value
-);
+    const value = Number(document.getElementById('guessInput').value);
 
-if(!value){
+    if(!value){
+        document.getElementById('guessResult').innerText = 'یک عدد وارد کن.';
+        return;
+    }
 
-document.getElementById('guessResult')
-.innerText=
-'یک عدد وارد کن.';
+    guessAttempts--;
 
-return;
+    // 🎉 برد
+    if(value === secretNumber){
+        playWinSound();
 
-}
+        document.getElementById('guessResult')
+        .innerText = '🎉 درست حدس زدی!';
 
-guessAttempts--;
+        let wins = Number(localStorage.getItem('guessWins') || 0) + 1;
+        localStorage.setItem('guessWins', wins);
+        loadProfile();
 
-if(value===secretNumber){
-    playWinSound();  // ← اضافه کن
-    document.getElementById('guessResult')
-    .innerText=
-    '🎉 درست حدس زدی!';
+        // مخفی کردن دکمه حدس زدن، نمایش دکمه شروع دوباره
+        document.getElementById('guessSubmitBtn').classList.add('hidden');
+        document.getElementById('guessRestartBtn').classList.remove('hidden');
 
-let wins=
-Number(
-localStorage.getItem('guessWins')||0
-)+1;
+        return;
+    }
 
-localStorage.setItem(
-'guessWins',
-wins
-);
+    // راهنمایی
+    if(value < secretNumber){
+        document.getElementById('guessResult')
+        .innerText = `⬆️ عدد بزرگ‌تر است. (${guessAttempts} شانس باقی مانده)`;
+    }else{
+        document.getElementById('guessResult')
+        .innerText = `⬇️ عدد کوچک‌تر است. (${guessAttempts} شانس باقی مانده)`;
+    }
 
-loadProfile();
+    // ❌ باخت
+    if(guessAttempts <= 0){
+        playLoseSound();
 
-return;
+        document.getElementById('guessResult')
+        .innerText = `❌ شانس‌ها تمام شد! عدد صحیح ${secretNumber} بود.`;
 
-}
+        // مخفی کردن دکمه حدس زدن، نمایش دکمه شروع دوباره
+        document.getElementById('guessSubmitBtn').classList.add('hidden');
+        document.getElementById('guessRestartBtn').classList.remove('hidden');
 
-if(value<secretNumber){
+        return;
+    }
 
-document.getElementById('guessResult')
-.innerText=
-`⬆️ عدد بزرگ‌تر است. (${guessAttempts} شانس باقی مانده)`
-
-}else{
-
-document.getElementById('guessResult')
-.innerText=
-`⬇️ عدد کوچک‌تر است. (${guessAttempts} شانس باقی مانده)`
-
-}
-
-if(guessAttempts<=0){
-playLoseSound();
-document.getElementById('guessResult')
-.innerText=
-`❌ شانس‌ها تمام شد! عدد صحیح ${secretNumber} بود.`;
-
-return;
-
-}
-
-document.getElementById('guessInput')
-.value='';
-
+    document.getElementById('guessInput').value = '';
 }
 
 
@@ -1949,9 +1941,12 @@ function startTTT(bot){
     document.getElementById('tttArea')
     .classList.remove('hidden');
 
+    // مخفی کردن دکمه شروع دوباره در شروع بازی
+    document.getElementById('tttRestartBtn')
+    .classList.add('hidden');
+
     renderTTT();
 
-    // اسکرول خودکار به جدول بازی
     setTimeout(function(){
         document.getElementById('tttArea').scrollIntoView({
             behavior: 'smooth',
@@ -2123,81 +2118,75 @@ function tttBotMove() {
 
 function checkTTTEnd(){
 
-const wins=[
-[0,1,2],
-[3,4,5],
-[6,7,8],
-[0,3,6],
-[1,4,7],
-[2,5,8],
-[0,4,8],
-[2,4,6]
-];
+    const wins = [
+        [0,1,2],
+        [3,4,5],
+        [6,7,8],
+        [0,3,6],
+        [1,4,7],
+        [2,5,8],
+        [0,4,8],
+        [2,4,6]
+    ];
 
-for(
-const [a,b,c]
-of wins
-){
+    // بررسی برد
+    for(const [a,b,c] of wins){
 
-if(
-tttBoard[a] &&
-tttBoard[a]===tttBoard[b] &&
-tttBoard[a]===tttBoard[c]
-){
+        if(
+            tttBoard[a] &&
+            tttBoard[a] === tttBoard[b] &&
+            tttBoard[a] === tttBoard[c]
+        ){
 
-window.winningCells=[a,b,c];
+            window.winningCells = [a,b,c];
 
-renderTTT();
+            renderTTT();
 
-document.getElementById('tttStatus')
-.innerText=
-`🎉 ${tttBoard[a]} برنده شد!`;
+            document.getElementById('tttStatus')
+            .innerText = `🎉 ${tttBoard[a]} برنده شد!`;
 
-tttGameOver=true;
+            tttGameOver = true;
 
-if (tttBot) {
-if(tttBoard[a]==='X'){
-playWinSound();
+            // نمایش دکمه شروع دوباره
+            document.getElementById('tttRestartBtn')
+            .classList.remove('hidden');
 
-let winsCount=
-Number(
-localStorage.getItem('tttWins')||0
-)+1;
+            if(tttBot){
+                if(tttBoard[a] === 'X'){
+                    playWinSound();
 
-localStorage.setItem(
-'tttWins',
-winsCount
-);
+                    let winsCount = Number(localStorage.getItem('tttWins') || 0) + 1;
+                    localStorage.setItem('tttWins', winsCount);
+                    loadProfile();
+                }else{
+                    playLoseSound();
+                }
+            }else{
+                playWinSound();
+            }
 
-loadProfile();
-}else{
-playLoseSound();
-}
-} else {
-    playWinSound();
-}
+            return true;
+        }
+    }
 
-return true;
+    // بررسی مساوی
+    if(!tttBoard.includes('')){
 
-}
+        playLoseSound();
 
-}
+        document.getElementById('tttStatus')
+        .innerText = '🤝 مساوی شد!';
 
-if(!tttBoard.includes('')){
-playLoseSound();
+        tttGameOver = true;
 
-document.getElementById('tttStatus')
-.innerText=
-'🤝 مساوی شد!';
+        // نمایش دکمه شروع دوباره
+        document.getElementById('tttRestartBtn')
+        .classList.remove('hidden');
 
-tttGameOver=true;
+        return true;
+    }
 
-return true;
-
-}
-
-return false;
-
+    return false;
 }
 
 
