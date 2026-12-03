@@ -3604,6 +3604,9 @@ let atariSpawnTimer = 0;
 let atariHeartTimer = 0;
 let atariFireCooldown = 0;
 const atariHitSound = new Audio('hit.mp3');
+const atariShootSound = new Audio('shoot.wav'); // اگر MP3 بود، پسوند رو عوض کن
+atariShootSound.volume = 0.4;
+atariShootSound.preload = 'auto';
 atariHitSound.volume = 0.5;
 atariHitSound.preload = 'auto';
 let atariNextHeartScore =4000;
@@ -3696,6 +3699,10 @@ function atariUpdate(dt) {
             speed: 9
         });
         atariFireCooldown = 12;
+        
+        // پخش صدای شلیک
+atariShootSound.currentTime = 0;
+atariShootSound.play().catch(function(){});
     }
 
     for (const b of atariBullets) {
@@ -4314,4 +4321,4 @@ document.addEventListener('focusin', function(e){
 </script>
 
 </body>
-    </html>
+</html>
