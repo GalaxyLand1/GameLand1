@@ -541,6 +541,37 @@ color:white;
     font-size:23px;
 }
 
+/* پس زمینه صفحه پروفایل */
+#profile {
+    position: relative;
+    min-height: calc(100vh - 72px);
+    border-radius: 22px;
+    padding: 45px 0;
+
+    background:
+        linear-gradient(
+            rgba(8, 10, 25, 0.55),
+            rgba(8, 10, 25, 0.75)
+        ),
+        url("images/profile-bg.jpg") center center / cover no-repeat;
+}
+
+#profile .profile-box {
+    position: relative;
+    z-index: 1;
+    backdrop-filter: blur(6px);
+    background: rgba(21, 25, 47, 0.85);
+}
+
+#profile .section-title {
+    position: relative;
+    z-index: 1;
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+    text-align: right;
+    padding-right: 30px;
+}
+
 /* Profile */
 
 .profile-box{
@@ -4321,4 +4352,4 @@ document.addEventListener('focusin', function(e){
 </script>
 
 </body>
-</html>
+        </html>
