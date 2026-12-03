@@ -836,6 +836,9 @@ main {
     margin-top: 18px;
     direction: ltr;
 }
+.mushroom-control-space {
+    width: 40px;
+}
 
 .mushroom-control {
     width: 75px;
@@ -855,6 +858,53 @@ main {
     margin-bottom: 0;
 }
 
+/* ATARI */
+
+.atari-hud {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+    color: #ffe082;
+    font-size: 16px;
+}
+
+.atari-canvas {
+    display: block;
+    width: 100%;
+    max-width: 700px;
+    height: auto;
+    margin: 0 auto;
+    border: 3px solid #6655c9;
+    border-radius: 14px;
+    background: #05060f;
+    touch-action: none;
+}
+
+.atari-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+    direction: ltr;
+}
+.atari-control-space {
+    width: 40px;
+}
+
+.atari-control {
+    width: 75px;
+    height: 65px;
+    margin: 0;
+    padding: 8px;
+    font-size: 25px;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
 
 </style>
 
@@ -967,6 +1017,13 @@ main {
 بدو، بپر، از موانع عبور کن، سکه جمع کن و رکورد خودت رو بشکن!
         </p>
     </div>
+    
+<div style="margin-bottom:22px;">
+    <h3 style="font-size:19px; margin-bottom:7px;">🚀 آتاری فضایی</h3>
+    <p style="font-size:14px; line-height:2; color:#c4c5d8;">
+        با موشک حرکت کن، سنگ‌های فضایی رو نابود کن و رکورد بزن. سنگ کوچیک ۵۰ امتیاز، سنگ بزرگ ۱۰۰ امتیاز. قلب قرمز هم یه جان اضافه می‌کنه!
+    </p>
+</div>
 
 </div>
 
@@ -1182,6 +1239,15 @@ Game<span>Land</span>
         بازی کردن
     </button>
     
+</div>
+
+<div class="game-card">
+    <div class="game-icon">🚀</div>
+    <h3>آتاری فضایی</h3>
+    <p>با موشک سنگ‌های فضایی رو نابود کن و رکورد بزن!</p>
+    <button class="btn" onclick="openGame('atari')">
+        بازی کردن
+    </button>
 </div>
 
 </div>
@@ -1593,6 +1659,50 @@ class="result center"
     </div>
 </section>
 
+<!-- ATARI -->
+
+<section id="atari" class="page game-page">
+
+    <div class="game-header">
+        <button class="btn secondary" onclick="backToGames()">
+            ← بازگشت به بازی‌ها
+        </button>
+        <h2>🚀 آتاری فضایی</h2>
+    </div>
+
+    <div class="game-panel">
+
+        <div class="atari-hud">
+            <span>⭐ امتیاز: <b id="atariScore">0</b></span>
+            <span>🏆 رکورد: <b id="atariBest">0</b></span>
+            <span>💥 سنگ زده: <b id="atariHits">0</b></span>
+<span>❤️ جان: <b id="atariLives">2</b></span>
+        </div>
+
+        <canvas id="atariCanvas" class="atari-canvas" width="700" height="400"></canvas>
+
+        <div id="atariMessage" class="result center">
+            برای شروع بازی روی دکمهٔ زیر بزن!
+        </div>
+
+        <button class="btn" id="atariStart" onclick="startAtariGame()" style="display:block; width:250px; max-width:90%; margin:15px auto; padding:11px 20px;">
+            🎮 شروع بازی
+        </button>
+
+<div class="atari-controls">
+    <button class="btn atari-control" id="atariLeft" aria-label="چپ">⬅️</button>
+    <button class="btn atari-control" id="atariRight" aria-label="راست">➡️</button>
+    <div class="atari-control-space"></div>
+    <button class="btn atari-control" id="atariShoot" aria-label="شلیک">🔥</button>
+</div>
+
+        <p class="mushroom-help">
+            با دکمه‌های چپ و راست حرکت کن و با دکمه شلیک، سنگ‌ها رو نابود کن.
+            سنگ کوچیک ۵۰ امتیاز، سنگ بزرگ ۱۰۰ امتیاز. قلب قرمز هم یه جان اضافه می‌کنه!
+        </p>
+
+    </div>
+</section>
 
 <!-- PROFILE -->
 
@@ -1626,33 +1736,38 @@ onclick="saveProfile()"
 </p>
 
 <p>
-رکورد امتیاز مسابقه ریاضی:
-<span id="profileMath">0</span>
+    بردهای حدس عدد:
+    <span id="profileGuess">0</span>
 </p>
 
 <p>
-بردهای دوز:
-<span id="profileTTT">0</span>
+    بردهای دوز:
+    <span id="profileTTT">0</span>
 </p>
 
 <p>
-بردهای حدس عدد:
-<span id="profileGuess">0</span>
+رکورد برد متوالی سنگ کاغذ قیچی:
+    <span id="profileRPSStreak">0</span>
 </p>
 
 <p>
-بردهای سنگ کاغذ قیچی:
-<span id="profileRPS">0</span>
+    بردهای شطرنج:
+    <span id="profileChess">0</span>
 </p>
 
 <p>
-بردهای شطرنج:
-<span id="profileChess">0</span>
+    رکورد امتیاز مسابقه ریاضی:
+    <span id="profileMath">0</span>
 </p>
 
 <p>
     رکورد قارچ‌خور:
     <span id="profileMushroom">0</span>
+</p>
+
+<p>
+    رکورد آتاری فضایی:
+    <span id="profileAtari">0</span>
 </p>
 
 </div>
@@ -1670,6 +1785,11 @@ GameLand 🎮
 
 /* PAGE SYSTEM */
 function showDownload() {
+    // بستن بقیه پنل‌ها
+    document.getElementById('guidePanel').style.display = 'none';
+    document.getElementById('notificationPanel').classList.remove('open');
+
+    // باز کردن پنل دانلود
     document.getElementById('downloadBox').style.display = 'block';
 }
 
@@ -1683,17 +1803,18 @@ function toggleGuide(show) {
     panel.style.display = open ? 'block' : 'none';
 
     if (open) {
+        // بستن بقیه پنل‌ها
         document.getElementById('downloadBox').style.display = 'none';
-
-        if (typeof toggleNotifications === 'function') {
-            toggleNotifications(false);
-        }
+        document.getElementById('notificationPanel').classList.remove('open');
     }
 }
+
 
 function showPage(id, button){
 
     stopMushroomIfNeeded(id);
+    
+    stopAtariIfNeeded(id);
 
     document.querySelectorAll('.page')
     .forEach(page=>{
@@ -1731,6 +1852,8 @@ function showPage(id, button){
 function openGame(game){
 
     stopMushroomIfNeeded(game);
+    
+    stopAtariIfNeeded(game);
 
     window.scrollTo(0, 0);
 
@@ -1778,11 +1901,23 @@ function openGame(game){
     if(game === 'math'){
         resetMath();
     }
+    
+    if(game === 'atari'){
+    if(atariFrame) cancelAnimationFrame(atariFrame);
+    atariRunning = false;
+    document.getElementById('atariMessage').innerText = 'برای شروع بازی روی دکمهٔ زیر بزن!';
+    document.getElementById('atariStart').innerText = '🎮 شروع بازی';
+    atariReset();
+    atariRunning = false;
+    atariDraw();
+}
 }
 
 
 function backToGames(){
     stopMushroomIfNeeded('games');
+    
+    stopAtariIfNeeded('games');
 
     clearInterval(mathInterval);
 
@@ -2194,71 +2329,43 @@ function checkTTTEnd(){
 
 function playRPS(player){
 
-const options=[
-'rock',
-'paper',
-'scissors'
-];
+    const options = ['rock', 'paper', 'scissors'];
+    const bot = options[Math.floor(Math.random() * 3)];
+    const names = { rock: '✊ سنگ', paper: '📄 کاغذ', scissors: '✂️ قیچی' };
 
-const bot=
-options[
-Math.floor(
-Math.random()*3
-)
-];
+    let result = '';
 
-const names={
-rock:'✊ سنگ',
-paper:'📄 کاغذ',
-scissors:'✂️ قیچی'
-};
+    if(player === bot){
+        playLoseSound();
+        result = '🤝 مساوی!';
+        localStorage.setItem('rpsStreak', 0);
+    }
+    else if(
+        (player === 'rock' && bot === 'scissors') ||
+        (player === 'paper' && bot === 'rock') ||
+        (player === 'scissors' && bot === 'paper')
+    ){
+        playWinSound();
+        result = '🎉 تو بردی!';
 
-let result='';
+        let streak = Number(localStorage.getItem('rpsStreak') || 0) + 1;
+        localStorage.setItem('rpsStreak', streak);
 
-if(player===bot){
-playLoseSound();
-result='🤝 مساوی!';
+        let bestStreak = Number(localStorage.getItem('rpsBestStreak') || 0);
+        if(streak > bestStreak){
+            localStorage.setItem('rpsBestStreak', streak);
+        }
+    }
+    else{
+        playLoseSound();
+        result = '🤖 ربات برد!';
+        localStorage.setItem('rpsStreak', 0);
+    }
 
-}else if(
+    document.getElementById('rpsResult').innerHTML =
+        `تو: ${names[player]}<br>ربات: ${names[bot]}<br><br>${result}`;
 
-(player==='rock' &&
-bot==='scissors') ||
-
-(player==='paper' &&
-bot==='rock') ||
-
-(player==='scissors' &&
-bot==='paper')
-
-){
-playWinSound();
-result='🎉 تو بردی!';
-
-let wins=
-Number(
-localStorage.getItem('rpsWins')||0
-)+1;
-
-localStorage.setItem(
-'rpsWins',
-wins
-);
-
-loadProfile();
-
-}else{
-playLoseSound();
-result='🤖 ربات برد!';
-}
-
-document.getElementById('rpsResult')
-.innerHTML=
-`تو: ${names[player]}
-<br>
-ربات: ${names[bot]}
-<br><br>
-${result}`;
-
+    loadProfile();
 }
 
 
@@ -3476,6 +3583,427 @@ function stopMushroomIfNeeded(nextPage) {
     }
 }
 
+/* ATARI SPACE GAME */
+
+let atariCanvas = document.getElementById('atariCanvas');
+let atariCtx = atariCanvas.getContext('2d');
+
+let atariRunning = false;
+let atariFrame = null;
+let atariScore = 0;
+let atariHits = 0;
+let atariLives = 2;
+let atariBest = Number(localStorage.getItem('atariBest') || 0);
+let atariLastTime = 0;
+let atariKeys = { left: false, right: false, shoot: false };
+let atariShip = null;
+let atariBullets = [];
+let atariAsteroids = [];
+let atariHearts = [];
+let atariSpawnTimer = 0;
+let atariHeartTimer = 0;
+let atariFireCooldown = 0;
+const atariHitSound = new Audio('hit.mp3');
+atariHitSound.volume = 0.5;
+atariHitSound.preload = 'auto';
+let atariNextHeartScore =4000;
+
+document.getElementById('atariBest').innerText = atariBest;
+
+function atariReset() {
+    atariScore = 0;
+    atariHits = 0;
+    atariLives = 2;
+    atariBullets = [];
+    atariAsteroids = [];
+    atariHearts = [];
+    atariSpawnTimer = 0;
+    atariHeartTimer = 999999;
+atariNextHeartScore = 5000;
+    atariFireCooldown = 0;
+
+    atariShip = {
+        x: atariCanvas.width / 2 - 18,
+        y: atariCanvas.height - 55,
+        w: 36,
+        h: 38,
+        speed: 6
+    };
+
+    atariUpdateHUD();
+}
+
+function atariUpdateHUD() {
+    document.getElementById('atariScore').innerText = atariScore;
+    document.getElementById('atariBest').innerText = atariBest;
+    document.getElementById('atariHits').innerText = atariHits;
+    document.getElementById('atariLives').innerText = atariLives;
+}
+
+function startAtariGame() {
+    if (atariFrame) cancelAnimationFrame(atariFrame);
+
+    atariReset();
+    atariRunning = true;
+    atariLastTime = 0;
+
+    document.getElementById('atariMessage').innerText = 'بزن بریم! 🚀';
+    document.getElementById('atariStart').innerText = '🔄 شروع دوباره';
+
+    atariDraw();
+    atariFrame = requestAnimationFrame(atariLoop);
+
+    // اسکرول به پایین صفحه بازی
+    setTimeout(function(){
+        const atariSection = document.getElementById('atari');
+        if(atariSection){
+            window.scrollTo({
+                top: atariSection.offsetTop + atariSection.offsetHeight - window.innerHeight + 50,
+                behavior: 'smooth'
+            });
+        }
+    }, 150);
+}
+
+function atariLoop(time) {
+    if (!atariRunning) return;
+
+    let dt = atariLastTime ? Math.min((time - atariLastTime) / 16.67, 2) : 1;
+    atariLastTime = time;
+
+    atariUpdate(dt);
+    atariDraw();
+
+    if (atariRunning) {
+        atariFrame = requestAnimationFrame(atariLoop);
+    }
+}
+
+function atariUpdate(dt) {
+    const s = atariShip;
+
+    if (atariKeys.left) s.x -= s.speed * dt;
+    if (atariKeys.right) s.x += s.speed * dt;
+    s.x = Math.max(0, Math.min(atariCanvas.width - s.w, s.x));
+
+    atariFireCooldown -= dt;
+    if (atariKeys.shoot && atariFireCooldown <= 0) {
+        atariBullets.push({
+            x: s.x + s.w / 2 - 2,
+            y: s.y,
+            w: 4,
+            h: 12,
+            speed: 9
+        });
+        atariFireCooldown = 12;
+    }
+
+    for (const b of atariBullets) {
+        b.y -= b.speed * dt;
+    }
+    atariBullets = atariBullets.filter(b => b.y + b.h > 0);
+
+    atariSpawnTimer -= dt;
+    const spawnRate = Math.max(40 - atariScore / 50, 12);
+    if (atariSpawnTimer <= 0) {
+        atariSpawnAsteroid();
+        atariSpawnTimer = spawnRate;
+    }
+
+    for (const a of atariAsteroids) {
+        a.y += a.speed * dt;
+        a.rot += a.rotSpeed * dt;
+    }
+
+    for (let i = atariBullets.length - 1; i >= 0; i--) {
+        const b = atariBullets[i];
+        for (let j = atariAsteroids.length - 1; j >= 0; j--) {
+            const a = atariAsteroids[j];
+            const dx = (b.x + b.w / 2) - (a.x + a.r);
+            const dy = (b.y + b.h / 2) - (a.y + a.r);
+            const dist = Math.sqrt(dx * dx + dy * dy);
+
+            if (dist < a.r + 6) {
+                atariBullets.splice(i, 1);
+                const points = a.r >= 25 ? 100 : 50;
+                atariScore += points;
+                atariHits++;
+                atariAsteroids.splice(j, 1);
+                atariUpdateHUD();
+                break;
+            }
+        }
+    }
+
+    for (let i = atariAsteroids.length - 1; i >= 0; i--) {
+        const a = atariAsteroids[i];
+
+        const hitShip =
+            s.x < a.x + a.r * 2 &&
+            s.x + s.w > a.x &&
+            s.y < a.y + a.r * 2 &&
+            s.y + s.h > a.y;
+
+if (hitShip) {
+    atariLives--;
+    atariAsteroids.splice(i, 1);
+    atariUpdateHUD();
+
+    // پخش صدای برخورد
+    atariHitSound.currentTime = 0;
+    atariHitSound.play().catch(function(){});
+
+    if (atariLives <= 0) {
+        atariEndGame();
+        return;
+    }
+    continue;
+}
+
+        if (a.y > atariCanvas.height + a.r) {
+            atariAsteroids.splice(i, 1);
+        }
+    }
+
+    // تولید قلب هر ۵۰۰۰ امتیاز
+if (atariScore >= atariNextHeartScore) {
+    atariHearts.push({
+        x: 30 + Math.random() * (atariCanvas.width - 60),
+        y: -20,
+        r: 12,
+        speed: 2
+    });
+    atariNextHeartScore += 4000;
+}
+
+    for (let i = atariHearts.length - 1; i >= 0; i--) {
+        const h = atariHearts[i];
+        h.y += h.speed * dt;
+
+        const hitHeart =
+            s.x < h.x + h.r &&
+            s.x + s.w > h.x - h.r &&
+            s.y < h.y + h.r &&
+            s.y + s.h > h.y - h.r;
+
+        if (hitHeart) {
+            atariLives++;
+            atariUpdateHUD();
+            atariHearts.splice(i, 1);
+            continue;
+        }
+
+        if (h.y > atariCanvas.height + h.r) {
+            atariHearts.splice(i, 1);
+        }
+    }
+
+    if (atariScore > atariBest) {
+        atariBest = atariScore;
+        localStorage.setItem('atariBest', atariBest);
+        atariUpdateHUD();
+        loadProfile();
+    }
+}
+
+function atariSpawnAsteroid() {
+    const isBig = Math.random() < 0.4;
+    const r = isBig ? 28 + Math.random() * 8 : 14 + Math.random() * 6;
+
+    atariAsteroids.push({
+        x: r + Math.random() * (atariCanvas.width - r * 2 - 20) + 10,
+        y: -r * 2,
+        r: r,
+        speed: 1.5 + Math.random() * 1.5 + Math.min(atariScore / 300, 3),
+        rot: 0,
+        rotSpeed: (Math.random() - 0.5) * 0.05,
+        isBig: isBig
+    });
+}
+
+function atariDraw() {
+    const ctx = atariCtx;
+
+    ctx.fillStyle = '#05060f';
+    ctx.fillRect(0, 0, atariCanvas.width, atariCanvas.height);
+
+    ctx.fillStyle = '#ffffff';
+    for (let i = 0; i < 60; i++) {
+        const x = (i * 137 + 50) % atariCanvas.width;
+        const y = (i * 89 + (atariLastTime * 0.02)) % atariCanvas.height;
+        ctx.globalAlpha = 0.3 + (i % 3) * 0.2;
+        ctx.fillRect(x, y, 2, 2);
+    }
+    ctx.globalAlpha = 1;
+
+    for (const a of atariAsteroids) {
+        ctx.save();
+        ctx.translate(a.x + a.r, a.y + a.r);
+        ctx.rotate(a.rot);
+
+        ctx.fillStyle = a.isBig ? '#8a6b4a' : '#6b5a4a';
+        ctx.beginPath();
+        const sides = 8;
+        for (let k = 0; k < sides; k++) {
+            const angle = (k / sides) * Math.PI * 2;
+            const rad = a.r * (0.85 + Math.random() * 0.15);
+            const px = Math.cos(angle) * rad;
+            const py = Math.sin(angle) * rad;
+            if (k === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = '#3a2e22';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.restore();
+    }
+
+    for (const h of atariHearts) {
+        ctx.fillStyle = '#ff3860';
+        ctx.beginPath();
+        ctx.arc(h.x - 4, h.y - 2, 6, 0, Math.PI * 2);
+        ctx.arc(h.x + 4, h.y - 2, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(h.x - 9, h.y);
+        ctx.lineTo(h.x + 9, h.y);
+        ctx.lineTo(h.x, h.y + 12);
+        ctx.closePath();
+        ctx.fill();
+    }
+
+    ctx.fillStyle = '#ffe14a';
+    for (const b of atariBullets) {
+        ctx.fillRect(b.x, b.y, b.w, b.h);
+        ctx.shadowColor = '#ffe14a';
+        ctx.shadowBlur = 10;
+        ctx.fillRect(b.x, b.y, b.w, b.h);
+        ctx.shadowBlur = 0;
+    }
+
+    const s = atariShip;
+    ctx.fillStyle = '#7c5cff';
+    ctx.beginPath();
+    ctx.moveTo(s.x + s.w / 2, s.y);
+    ctx.lineTo(s.x + s.w, s.y + s.h);
+    ctx.lineTo(s.x, s.y + s.h);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = '#ff9b45';
+    ctx.beginPath();
+    ctx.moveTo(s.x + s.w / 2, s.y + s.h);
+    ctx.lineTo(s.x + s.w / 2 - 6, s.y + s.h + 10);
+    ctx.lineTo(s.x + s.w / 2 + 6, s.y + s.h + 10);
+    ctx.closePath();
+    ctx.fill();
+
+    if (!atariRunning) {
+        ctx.fillStyle = 'rgba(10, 10, 25, 0.85)';
+        ctx.fillRect(100, 130, atariCanvas.width - 200, 100);
+
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 26px Tahoma';
+        ctx.textAlign = 'center';
+        ctx.fillText('بازی تمام شد!', atariCanvas.width / 2, 170);
+
+        ctx.font = '18px Tahoma';
+        ctx.fillText('امتیاز: ' + atariScore, atariCanvas.width / 2, 200);
+    }
+}
+
+function atariEndGame() {
+    if (!atariRunning) return;
+
+    atariRunning = false;
+
+    if (atariFrame) cancelAnimationFrame(atariFrame);
+
+    if (atariScore > atariBest) {
+        atariBest = atariScore;
+        localStorage.setItem('atariBest', atariBest);
+        playWinSound();
+    } else {
+        playLoseSound();
+    }
+
+    atariUpdateHUD();
+    loadProfile();
+
+    document.getElementById('atariMessage').innerText =
+        'بازی تموم شد! برای ثبت رکورد جدید دوباره تلاش کن.';
+
+    atariDraw();
+}
+
+function atariSetKey(key, pressed) {
+    atariKeys[key] = pressed;
+}
+
+function atariBindButton(id, key) {
+    const button = document.getElementById(id);
+    if (!button) return;
+
+    button.addEventListener('pointerdown', function(e) {
+        e.preventDefault();
+        atariSetKey(key, true);
+    });
+
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(eventName => {
+        button.addEventListener(eventName, function() {
+            atariSetKey(key, false);
+        });
+    });
+}
+
+atariBindButton('atariLeft', 'left');
+atariBindButton('atariRight', 'right');
+atariBindButton('atariShoot', 'shoot');
+
+document.addEventListener('keydown', function(e) {
+    if (document.getElementById('atari').classList.contains('active')) {
+        if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') {
+            atariKeys.left = true;
+            e.preventDefault();
+        }
+        if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') {
+            atariKeys.right = true;
+            e.preventDefault();
+        }
+        if (e.key === ' ' || e.key === 'ArrowUp') {
+            atariKeys.shoot = true;
+            e.preventDefault();
+        }
+    }
+});
+
+document.addEventListener('keyup', function(e) {
+    if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') atariKeys.left = false;
+    if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') atariKeys.right = false;
+    if (e.key === ' ' || e.key === 'ArrowUp') atariKeys.shoot = false;
+});
+
+function stopAtariIfNeeded(nextPage) {
+    if (nextPage !== 'atari' && atariRunning) {
+        atariRunning = false;
+
+        if (atariFrame) {
+            cancelAnimationFrame(atariFrame);
+        }
+
+        atariKeys.left = false;
+        atariKeys.right = false;
+        atariKeys.shoot = false;
+    }
+}
+
+atariReset();
+atariRunning = false;
+atariDraw();
 
 /* PROFILE */
 
@@ -3547,6 +4075,10 @@ document.getElementById(
 'profileMushroom'
 ).innerText = mushroomRecord;
 
+const atariRecord = localStorage.getItem('atariBest') || '0';
+
+document.getElementById('profileAtari').innerText = atariRecord;
+
 document.getElementById(
 'profileTTT'
 ).innerText=wins;
@@ -3556,8 +4088,8 @@ document.getElementById(
 ).innerText=guessWins;
 
 document.getElementById(
-'profileRPS'
-).innerText=rpsWins;
+'profileRPSStreak'
+).innerText=localStorage.getItem('rpsBestStreak')||'0';
 
 document.getElementById(
 'profileChess'
@@ -3695,8 +4227,8 @@ document.addEventListener('click', function(e) {
 const siteNotifications = [
     {
         title: "✨️ آخرین نسخه سایت",
-        message: "نسخه سایت : V1.0.5",
-        date: "۱۴۰۵/۰۹/۱۱"
+        message: "نسخه سایت : V1.0.6",
+        date: "۱۴۰۵/۰۹/۱۲"
     },
     {
         title: "⚙️ رفع باگ ها",
@@ -3705,8 +4237,8 @@ const siteNotifications = [
     },
     {
         title: "✏️ تغییرات سایت",
-        message: "اضافه شدن عکس پس زمینه به بخش خانه ، تغییر متن های بخش خانه ، اضافه شدن نور پشت دکمه ها برای بیشتر دکمه های سایت ، بهتر کردن نوع و کیفیت دکمه ها",
-        date: "۱۴۰۵/۰۹/۱۱"
+        message: "اضافه شدن عکس پس زمینه به بخش خانه ، تغییر متن های بخش خانه ، اضافه شدن نور پشت دکمه ها برای بیشتر دکمه های سایت ، بهتر کردن نوع و کیفیت دکمه ها ، اضافه شدن بازی جدید به نام آتاری و اضافه شدن بخش رکورد های آتاری به پروفایل",
+        date: "۱۴۰۵/۰۹/۱۲"
     }
 ];
 
@@ -3753,6 +4285,10 @@ function toggleNotifications(forceState) {
     bell.setAttribute("aria-expanded", String(shouldOpen));
 
     if (shouldOpen) {
+        // بستن بقیه پنل‌ها
+        document.getElementById('guidePanel').style.display = 'none';
+        document.getElementById('downloadBox').style.display = 'none';
+
         dot.style.display = "none";
     }
 }
@@ -3777,7 +4313,5 @@ document.addEventListener('focusin', function(e){
 
 </script>
 
-</script>
-
 </body>
-</html>
+    </html>
