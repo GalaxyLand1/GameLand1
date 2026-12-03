@@ -829,6 +829,32 @@ main {
     font-size: 11px;
 }
 
+/* پس زمینه صفحه قارچ‌خور */
+#mushroom {
+    position: relative;
+    min-height: calc(100vh - 72px);
+    border-radius: 22px;
+
+    background:
+        linear-gradient(
+            rgba(8, 10, 25, 0.45),
+            rgba(8, 10, 25, 0.75)
+        ),
+        url("images/mushroom-bg.jpg") center center / cover no-repeat;
+}
+
+/* محتوای قارچ‌خور بالای پس‌زمینه */
+#mushroom .game-header,
+#mushroom .game-panel {
+    position: relative;
+    z-index: 1;
+}
+
+#mushroom .game-panel {
+    backdrop-filter: blur(6px);
+    background: rgba(16, 19, 38, 0.85);
+}
+
 /* بازی قارچ‌خور بی‌نهایت */
 .mushroom-game {
     max-width: 850px;
@@ -4275,7 +4301,7 @@ const siteNotifications = [
     },
     {
         title: "✏️ تغییرات سایت",
-        message: "اضافه شدن عکس پس زمینه به بخش خانه ، تغییر متن های بخش خانه ، اضافه شدن نور پشت دکمه ها برای بیشتر دکمه های سایت ، بهتر کردن نوع و کیفیت دکمه ها ، اضافه شدن بازی جدید به نام آتاری ، اضافه شدن افکت صدا به بازی آتاری ، اضافه شدن بخش رکورد های آتاری در بخش پروفایل",
+        message: "اضافه شدن عکس پس زمینه به بخش خانه و پروفایل ، تغییر متن های بخش خانه ، اضافه شدن نور پشت دکمه ها برای بیشتر دکمه های سایت ، بهتر کردن نوع و کیفیت دکمه ها ، اضافه شدن بازی جدید به نام آتاری ، اضافه شدن افکت صدا به بازی آتاری ، اضافه شدن بخش رکورد های آتاری در بخش پروفایل",
         date: "۱۴۰۵/۰۹/۱۲"
     }
 ];
