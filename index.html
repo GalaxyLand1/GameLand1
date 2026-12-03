@@ -59,6 +59,9 @@ nav button.active{
 main{
     width:min(1150px,92%);
     margin:auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 .page{
@@ -329,6 +332,10 @@ main{
     border-radius:22px;
     padding:28px;
     margin-top:20px;
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
 }
 
 .game-panel h2{
@@ -554,6 +561,7 @@ footer{
     text-align:center;
     padding:40px 10px;
     color:#666b83;
+    display: none;
 }
 
 @media(max-width:600px){
@@ -1564,9 +1572,9 @@ onclick="mathBack()"
             برای شروع بازی روی دکمهٔ زیر بزن!
         </div>
 
-        <button class="btn" id="mushroomStart" onclick="startMushroomGame()">
-            🎮 شروع بازی
-        </button>
+<button class="btn" id="mushroomStart" onclick="startMushroomGame()" style="display:block; width:250px; max-width:90%; margin:15px auto; padding:11px 20px;">
+    🎮 شروع بازی
+</button>
 
 <div class="mushroom-controls">
 
@@ -1689,106 +1697,118 @@ function toggleGuide(show) {
     }
 }
 
-function showPage(id,button){
+function showPage(id, button){
 
-stopMushroomIfNeeded(id);
+    stopMushroomIfNeeded(id);
 
+    document.querySelectorAll('.page')
+    .forEach(page=>{
+        page.classList.remove('active');
+    });
 
-document.querySelectorAll('.page')
-.forEach(page=>{
-page.classList.remove('active');
-});
+    const target = document.getElementById(id);
 
-const target=document.getElementById(id);
+    if(target){
+        target.classList.add('active');
+    }
 
-if(target){
-target.classList.add('active');
-}
+    const allNavItems = document.querySelectorAll('.bottom-nav .nav-item');
+    allNavItems.forEach(btn => btn.classList.remove('active'));
 
-document.querySelectorAll('nav button')
-.forEach(btn=>{
-btn.classList.remove('active');
-});
+    let targetBtn = button;
 
-if(button){
-button.classList.add('active');
-}
+    if(!targetBtn){
+        const map = {
+            'home': 1,
+            'profile': 0,
+            'games': 2
+        };
+        if(map[id] !== undefined){
+            targetBtn = allNavItems[map[id]];
+        }
+    }
 
+    if(targetBtn){
+        targetBtn.classList.add('active');
+    }
 }
 
 
 function openGame(game){
 
-stopMushroomIfNeeded(game);
+    stopMushroomIfNeeded(game);
 
-window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
 
-clearInterval(mathInterval);
+    clearInterval(mathInterval);
 
-mathPlaying=false;
+    mathPlaying = false;
 
-document.querySelectorAll('.page')
-.forEach(page=>{
-page.classList.remove('active');
-});
+    document.querySelectorAll('.page')
+    .forEach(page=>{
+        page.classList.remove('active');
+    });
 
-document.getElementById(game)
-.classList.add('active');
+    document.getElementById(game)
+    .classList.add('active');
 
-document.querySelectorAll('nav button')
-.forEach(btn=>{
-btn.classList.remove('active');
-});
+    // همه دکمه‌های پایین رو غیرفعال کن
+    document.querySelectorAll('.bottom-nav .nav-item')
+    .forEach(btn=>{
+        btn.classList.remove('active');
+    });
 
-if(game==='guess'){
-resetGuess();
-}
+    // ولی دکمه «بازی‌ها» (سوم) رو دوباره فعال کن
+    document.querySelectorAll('.bottom-nav .nav-item')[2]
+    .classList.add('active');
 
-if(game==='ttt'){
-document.getElementById('tttArea')
-.classList.add('hidden');
-}
+    if(game === 'guess'){
+        resetGuess();
+    }
 
-if(game==='rps'){
-document.getElementById('rpsResult')
-.innerHTML='';
-}
+    if(game === 'ttt'){
+        document.getElementById('tttArea')
+        .classList.add('hidden');
+    }
 
-if(game==='chess'){
-document.getElementById('chessArea')
-.classList.add('hidden');
-}
+    if(game === 'rps'){
+        document.getElementById('rpsResult')
+        .innerHTML = '';
+    }
 
-if(game==='math'){
-resetMath();
-}
+    if(game === 'chess'){
+        document.getElementById('chessArea')
+        .classList.add('hidden');
+    }
 
+    if(game === 'math'){
+        resetMath();
+    }
 }
 
 
 function backToGames(){
-stopMushroomIfNeeded('games');
+    stopMushroomIfNeeded('games');
 
-clearInterval(mathInterval);
+    clearInterval(mathInterval);
 
-mathPlaying=false;
+    mathPlaying = false;
 
-document.querySelectorAll('.page')
-.forEach(page=>{
-page.classList.remove('active');
-});
+    document.querySelectorAll('.page')
+    .forEach(page=>{
+        page.classList.remove('active');
+    });
 
-document.getElementById('games')
-.classList.add('active');
+    document.getElementById('games')
+    .classList.add('active');
 
-document.querySelectorAll('nav button')
-.forEach(btn=>{
-btn.classList.remove('active');
-});
+    document.querySelectorAll('.bottom-nav .nav-item')
+    .forEach(btn=>{
+        btn.classList.remove('active');
+    });
 
-document.querySelectorAll('nav button')[1]
-.classList.add('active');
-
+    document.querySelectorAll('.bottom-nav .nav-item')[2]
+    .classList.add('active');
 }
 
 
@@ -1912,25 +1932,32 @@ let winningCells = [];
 
 function startTTT(bot){
 
-tttGameOver=false;
+    tttGameOver = false;
 
-tttBot=bot;
+    tttBot = bot;
 
-tttBoard=[
-'','','',
-'','','',
-'','',''
-];
+    tttBoard = [
+        '','','',
+        '','','',
+        '','',''
+    ];
 
-tttTurn='X';
+    tttTurn = 'X';
 
-window.winningCells=[];
+    window.winningCells = [];
 
-document.getElementById('tttArea')
-.classList.remove('hidden');
+    document.getElementById('tttArea')
+    .classList.remove('hidden');
 
-renderTTT();
+    renderTTT();
 
+    // اسکرول خودکار به جدول بازی
+    setTimeout(function(){
+        document.getElementById('tttArea').scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+        });
+    }, 100);
 }
 
 function renderTTT(){
@@ -2264,19 +2291,26 @@ k:'♚'
 
 function startChess(bot){
 
-chessBot=bot;
+    chessBot = bot;
 
-chessGameObj=new Chess();
+    chessGameObj = new Chess();
 
-selectedSquare=null;
+    selectedSquare = null;
 
-chessWinRecorded=false; // 👈 این خط را اضافه کن
+    chessWinRecorded = false;
 
-document.getElementById('chessArea')
-.classList.remove('hidden');
+    document.getElementById('chessArea')
+    .classList.remove('hidden');
 
-renderChess();
+    renderChess();
 
+    // اسکرول خودکار به جدول شطرنج
+    setTimeout(function(){
+        document.getElementById('chessArea').scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+        });
+    }, 100);
 }
 
 function renderChess(){
@@ -3039,6 +3073,17 @@ function startMushroomGame() {
 
     mushroomDraw();
     mushroomFrame = requestAnimationFrame(mushroomLoop);
+
+    // اسکرول به پایین صفحه بازی
+    setTimeout(function(){
+        const mushroomSection = document.getElementById('mushroom');
+        if(mushroomSection){
+            window.scrollTo({
+                top: mushroomSection.offsetTop + mushroomSection.offsetHeight - window.innerHeight + 100,
+                behavior: 'smooth'
+            });
+        }
+    }, 150);
 }
 
 function mushroomJump() {
@@ -3667,7 +3712,7 @@ const siteNotifications = [
     {
         title: "⚙️ رفع باگ ها",
         message: "رفع باگ های بازی ها",
-        date: "۱۴۰۵/۰۷/۲۰"
+        date: "۱۴۰۵/۰۹/۱۱"
     },
     {
         title: "✏️ تغییرات سایت",
@@ -3725,7 +3770,25 @@ function toggleNotifications(forceState) {
 
 renderNotifications();
 
+/* اسکرول خودکار به input وقتی فوکوس می‌گیره */
+document.addEventListener('focusin', function(e){
+    if(
+        e.target.tagName === 'INPUT' ||
+        e.target.tagName === 'SELECT' ||
+        e.target.tagName === 'TEXTAREA'
+    ){
+        setTimeout(function(){
+            e.target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+        }, 300);
+    }
+});
+
+</script>
+
 </script>
 
 </body>
-    </html>
+</html>
