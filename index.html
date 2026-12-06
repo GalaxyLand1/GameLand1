@@ -82,7 +82,7 @@ main{
 #home {
     position: relative;
     min-height: calc(100vh - 72px);
-    border-radius: 22px;
+    padding: 45px 0;
 
     background:
         linear-gradient(
@@ -90,6 +90,14 @@ main{
             rgba(8, 10, 25, 0.65)
         ),
         url("images/gameland-bg.jpg") center center / cover no-repeat;
+
+    /* پهن کردن پس‌زمینه به کل صفحه */
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+
+    box-sizing: border-box;
+    overflow: hidden;
 }
 
 /* محتوای خانه */
@@ -578,13 +586,14 @@ color:white;
 
 .profile-box{
     max-width: 500px;
-    width: calc(100% - 40px);   /* ← این خط مهمه: ۴۰px از دو طرف کم می‌شه */
+    width: calc(100% - 40px);
     margin: 0 auto;
-    background: #15192f;
+    background: rgba(21, 25, 47, 0.6);
     border: 1px solid rgba(255,255,255,.08);
     padding: 30px;
     border-radius: 20px;
     box-sizing: border-box;
+    backdrop-filter: blur(4px);
 }
 
 .profile-box p{
@@ -4356,4 +4365,4 @@ document.addEventListener('focusin', function(e){
 </script>
 
 </body>
-</html>
+    </html>
