@@ -3119,6 +3119,11 @@ let mushroomTreasures = [];
 let mushroomCamera = 0;
 let mushroomLastTime = 0;
 let mushroomSpeed = 4;
+let mushroomDayPhase = 0; // 0 = روز، 1 = شب
+let mushroomDayTransition = 0; // 0 = روز کامل، 1 = شب کامل
+let mushroomDayTarget = 0;     // هدف (0 یا 1)
+let mushroomDayCycle = 1; // هر ۱۰۰۰ امتیاز یه چرخه
+let mushroomCricketSound = null;
 
 document.getElementById('mushroomBest').innerText = mushroomBest;
 
@@ -3127,6 +3132,15 @@ function mushroomReset() {
     mushroomCoins = 0;
     mushroomCamera = 0;
     mushroomSpeed = 4;
+    mushroomDayPhase = 0;
+mushroomDayCycle = 1;
+mushroomDayTransition = 0;
+mushroomDayTarget = 0;
+
+if(mushroomCricketSound){
+    mushroomCricketSound.pause();
+    mushroomCricketSound.currentTime = 0;
+}
 
     mushroomPlayer = {
         x: 90, y: 220, w: 30, h: 38,
@@ -3158,6 +3172,10 @@ for (let i = 0; i < 30; i++) {
 const mushroomCoinSound = new Audio();
 mushroomCoinSound.src = new URL('coin.wav', document.baseURI).href;
 mushroomCoinSound.preload = 'auto';
+mushroomCricketSound = new Audio('cricket.wav');
+mushroomCricketSound.loop = true;
+mushroomCricketSound.volume = 0.15;
+mushroomCricketSound.preload = 'auto';
 
 function mushroomUpdateHUD() {
     document.getElementById('mushroomScore').innerText = mushroomScore;
@@ -3286,8 +3304,6 @@ function mushroomUpdate(dt) {
 
     mushroomCamera = Math.max(0, p.x - 150);
     mushroomGenerateWorld();
-    
-
 
     for (const coin of mushroomTreasures) {
         if (
@@ -3297,20 +3313,16 @@ function mushroomUpdate(dt) {
             p.y < coin.y + 12 &&
             p.y + p.h > coin.y - 12
         ) {
+            coin.taken = true;
+            mushroomCoins++;
+            mushroomScore += 10;
 
-coin.taken = true;
-mushroomCoins++;
-mushroomScore += 10;
+            mushroomCoinSound.currentTime = 0;
+            mushroomCoinSound.play().catch(function(error) {
+                console.log('خطای پخش صدا:', error);
+            });
 
-// صدای واقعی گرفتن سکه 🪙
-mushroomCoinSound.currentTime = 0;
-
-mushroomCoinSound.play().catch(function(error) {
-    console.log('خطای پخش صدا:', error);
-});
-
-mushroomUpdateHUD();
-
+            mushroomUpdateHUD();
         }
     }
 
@@ -3318,12 +3330,12 @@ mushroomUpdateHUD();
         mushroomScore,
         Math.floor(p.x / 10) + mushroomCoins * 10
     );
-    
-    // ظاهر شدن هیولاها با رسیدن به امتیازهای مشخص
+
+    // ظاهر شدن هیولاها
     while (mushroomScore >= mushroomNextMonsterScore) {
         const candidates = mushroomPlatforms.filter(platform =>
-        platform.x + platform.w > p.x + 900 &&
-        platform.x < p.x + 1800 &&
+            platform.x + platform.w > p.x + 900 &&
+            platform.x < p.x + 1800 &&
             platform.w >= 60
         );
 
@@ -3347,7 +3359,7 @@ mushroomUpdateHUD();
         mushroomNextMonsterScore += 200;
     }
 
-    // حرکت هیولاها و بررسی برخورد
+    // حرکت هیولاها
     for (const monster of mushroomMonsters) {
         monster.x += monster.speed * monster.direction * dt;
 
@@ -3373,11 +3385,39 @@ mushroomUpdateHUD();
         }
     }
 
-
     mushroomSpeed = 4 + Math.min(p.x / 1200, 2);
 
     mushroomUpdateHUD();
 
+    // چرخه روز و شب
+    const targetCycle = Math.floor(mushroomScore / 1000) + 1;
+    if(targetCycle > mushroomDayCycle){
+        mushroomDayCycle = targetCycle;
+
+        const newPhase = (mushroomDayCycle - 1) % 2;
+        if(newPhase !== mushroomDayPhase){
+            mushroomDayPhase = newPhase;
+            mushroomDayTarget = newPhase;
+
+            if(mushroomDayPhase === 1){
+                mushroomCricketSound.currentTime = 0;
+                mushroomCricketSound.play().catch(function(){});
+            } else {
+                mushroomCricketSound.pause();
+                mushroomCricketSound.currentTime = 0;
+            }
+        }
+    }
+
+    // انتقال نرم بین روز و شب
+    const transitionSpeed = 0.008;
+    if(mushroomDayTransition < mushroomDayTarget){
+        mushroomDayTransition = Math.min(mushroomDayTarget, mushroomDayTransition + transitionSpeed * dt);
+    } else if(mushroomDayTransition > mushroomDayTarget){
+        mushroomDayTransition = Math.max(mushroomDayTarget, mushroomDayTransition - transitionSpeed * dt);
+    }
+
+    // افتادن از پایین صفحه = مرگ
     if (p.y > 420) {
         endMushroomGame();
     }
@@ -3391,41 +3431,77 @@ function mushroomDraw() {
 
     ctx.clearRect(0, 0, 800, 360);
 
-    // آسمان
-    const sky = ctx.createLinearGradient(0, 0, 0, 360);
-    sky.addColorStop(0, '#68c9ff');
-    sky.addColorStop(1, '#e2f8ff');
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, 800, 360);
+// آسمان (انتقال نرم روز ↔ نارنجی ↔ شب)
+const t = mushroomDayTransition; // 0 = روز، 1 = شب
 
-    // ابرها
-    ctx.fillStyle = '#ffffff';
-    for (let i = 0; i < 7; i++) {
-        let x = ((i * 155 - camera * 0.25) % 950 + 950) % 950 - 70;
-        let y = 35 + (i % 3) * 35;
-        ctx.beginPath();
-        ctx.arc(x, y, 19, 0, Math.PI * 2);
-        ctx.arc(x + 22, y - 9, 24, 0, Math.PI * 2);
-        ctx.arc(x + 45, y, 18, 0, Math.PI * 2);
-        ctx.fill();
+// رنگ‌های روز
+const dayTop = [104, 201, 255];    // #68c9ff
+const dayBot = [226, 248, 255];    // #e2f8ff
+
+// رنگ‌های غروب (نارنجی)
+const sunsetTop = [255, 140, 60];   // نارنجی
+const sunsetBot = [255, 200, 120];  // نارنجی روشن
+
+// رنگ‌های شب
+const nightTop = [10, 14, 42];      // #0a0e2a
+const nightBot = [26, 26, 62];      // #1a1a3e
+
+let topColor, botColor;
+
+if(t < 0.5){
+    // بین روز و نارنجی (0 تا 0.5)
+    const k = t * 2; // 0 تا 1
+    topColor = dayTop.map((c, i) => Math.round(c + (sunsetTop[i] - c) * k));
+    botColor = dayBot.map((c, i) => Math.round(c + (sunsetBot[i] - c) * k));
+} else {
+    // بین نارنجی و شب (0.5 تا 1)
+    const k = (t - 0.5) * 2; // 0 تا 1
+    topColor = sunsetTop.map((c, i) => Math.round(c + (nightTop[i] - c) * k));
+    botColor = sunsetBot.map((c, i) => Math.round(c + (nightBot[i] - c) * k));
+}
+
+const sky = ctx.createLinearGradient(0, 0, 0, 360);
+sky.addColorStop(0, `rgb(${topColor.join(',')})`);
+sky.addColorStop(1, `rgb(${botColor.join(',')})`);
+
+ctx.fillStyle = sky;
+ctx.fillRect(0, 0, 800, 360);
+
+// ابرها (روز سفید، شب تیره، با انتقال)
+const cloudBrightness = Math.round(255 - (255 - 42) * mushroomDayTransition);
+ctx.fillStyle = `rgb(${cloudBrightness}, ${cloudBrightness}, ${cloudBrightness + 30})`;
+for (let i = 0; i < 7; i++) {
+    let x = ((i * 155 - camera * 0.25) % 950 + 950) % 950 - 70;
+    let y = 35 + (i % 3) * 35;
+    ctx.beginPath();
+    ctx.arc(x, y, 19, 0, Math.PI * 2);
+    ctx.arc(x + 22, y - 9, 24, 0, Math.PI * 2);
+    ctx.arc(x + 45, y, 18, 0, Math.PI * 2);
+    ctx.fill();
+}
+
+// سکوها
+for (const platform of mushroomPlatforms) {
+    const x = platform.x - camera;
+    if (x > 820 || x + platform.w < -10) continue;
+
+    ctx.fillStyle = '#8a542c';
+    ctx.fillRect(x, platform.y, platform.w, 60);
+
+    ctx.fillStyle = '#36b84b';
+    ctx.fillRect(x, platform.y, platform.w, 9);
+
+    // خط‌های تیره (فقط داخل سکو)
+    ctx.fillStyle = '#b87942';
+    const lineWidth = 17;
+    const lineSpacing = 32;
+    const padding = 12;
+    const maxX = x + platform.w - lineWidth - 4; // فاصله از لبه راست
+    
+    for (let bx = x + padding; bx < maxX; bx += lineSpacing) {
+        ctx.fillRect(bx, platform.y + 22, lineWidth, 5);
     }
-
-    // سکوها
-    for (const platform of mushroomPlatforms) {
-        const x = platform.x - camera;
-        if (x > 820 || x + platform.w < -10) continue;
-
-        ctx.fillStyle = '#8a542c';
-        ctx.fillRect(x, platform.y, platform.w, 60);
-
-        ctx.fillStyle = '#36b84b';
-        ctx.fillRect(x, platform.y, platform.w, 9);
-
-        ctx.fillStyle = '#b87942';
-        for (let bx = x + 12; bx < x + platform.w; bx += 32) {
-            ctx.fillRect(bx, platform.y + 22, 17, 5);
-        }
-    }
+}
 
     // سکه‌ها
     for (const coin of mushroomTreasures) {
@@ -4278,18 +4354,18 @@ document.addEventListener('click', function(e) {
 const siteNotifications = [
     {
         title: "✨️ آخرین نسخه سایت",
-        message: "نسخه سایت : V1.0.6",
-        date: "۱۴۰۵/۰۹/۱۲"
+        message: "نسخه سایت : V1.0.7",
+        date: "۱۴۰۵/۰۹/۱۵"
     },
     {
         title: "⚙️ رفع باگ ها",
-        message: "رفع باگ های بازی ها",
-        date: "۱۴۰۵/۰۹/۱۱"
+        message: "رفع باگ های بازی ها ، رفع باگ خط تیره روی سکو ها در بازی قارچ‌خور",
+        date: "۱۴۰۵/۰۹/۱۵"
     },
     {
         title: "✏️ تغییرات سایت",
-        message: "اضافه شدن عکس پس زمینه به بخش خانه و پروفایل ، تغییر متن های بخش خانه ، اضافه شدن نور پشت دکمه ها برای بیشتر دکمه های سایت ، بهتر کردن نوع و کیفیت دکمه ها ، اضافه شدن بازی جدید به نام آتاری ، اضافه شدن افکت صدا به بازی آتاری ، اضافه شدن بخش رکورد های آتاری در بخش پروفایل",
-        date: "۱۴۰۵/۰۹/۱۲"
+        message: "اضافه شدن بازی آتاری ، اضافه شدن عکس به بخش خانه و پروفایل ، اضافه شدن شب و روز به بازی قارچ‌خور ، اضافه شدن صدای جیرجیرک در شب به بازی قارچ‌خور",
+        date: "۱۴۰۵/۰۹/۱۵"
     }
 ];
 
