@@ -30,6 +30,9 @@ header{
     z-index:100;
     backdrop-filter:blur(12px);
 }
+header {
+    direction: rtl !important;
+}
 
 .logo{font-size:25px;font-weight:bold;color:#fff}
 .logo span{color:#7c5cff}
@@ -582,6 +585,266 @@ color:white;
     padding-right: 30px;
 }
 
+/* عکس پروفایل دایره‌ای */
+.profile-avatar-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+    margin-top: 0;
+}
+
+.profile-avatar-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: 0.3s ease;
+}
+
+.profile-avatar-container:hover {
+    transform: scale(1.05);
+}
+
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #7c5cff;
+    box-shadow:
+        0 0 15px rgba(124, 92, 255, 0.6),
+        0 0 30px rgba(124, 92, 255, 0.3);
+    display: block;
+}
+
+.avatar-edit-icon {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 34px;
+    height: 34px;
+    background: #7c5cff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+/* هدر پروفایل با دکمه تنظیمات */
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2;
+}
+
+.profile-header .section-title {
+    margin-bottom: 0;
+}
+
+/* دکمه‌های هدر پروفایل */
+.header-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.creators-btn {
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 12px;
+    border: 1px solid #7c5cff;
+    background: rgba(124, 92, 255, 0.2);
+    color: #fff;
+    font-family: Tahoma;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s ease;
+    white-space: nowrap;
+}
+
+.creators-btn:hover {
+    background: rgba(124, 92, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+/* پنل سازندگان */
+.creators-panel {
+    display: none;
+    position: fixed;
+    top: 90px;
+    right: 50%;
+    transform: translateX(50%);
+    width: 320px;
+    max-width: 90vw;
+    background: #14162b;
+    border: 1px solid #7c5cff;
+    border-radius: 16px;
+    padding: 18px;
+    z-index: 10005;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.6);
+    direction: rtl;
+}
+
+.creators-panel.open {
+    display: block;
+}
+
+.creator-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    color: #d0d1e0;
+    font-size: 15px;
+}
+
+.creator-item:last-child {
+    border-bottom: 0;
+}
+
+.creator-role {
+    color: #b7a2ff;
+    font-size: 14px;
+}
+
+.creator-name {
+    color: #fff;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.settings-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid #7c5cff;
+    background: rgba(124, 92, 255, 0.2);
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.settings-btn:hover {
+    background: rgba(124, 92, 255, 0.4);
+    transform: rotate(45deg);
+}
+
+/* پنل تنظیمات */
+.settings-panel {
+    display: none;
+    position: fixed;
+    top: 90px;
+    right: 50%;
+    transform: translateX(50%);
+    width: 320px;
+    max-width: 90vw;
+    background: #14162b;
+    border: 1px solid #7c5cff;
+    border-radius: 16px;
+    padding: 18px;
+    z-index: 10005;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.6);
+    direction: rtl;
+}
+
+.settings-panel.open {
+    display: block;
+}
+
+.settings-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #39345e;
+}
+
+.settings-heading h3 {
+    font-size: 17px;
+    color: #b7a2ff;
+}
+
+.settings-close {
+    border: 0;
+    background: #292044;
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* بخش‌های تنظیمات */
+.settings-section {
+    margin-bottom: 16px;
+}
+
+.settings-section-title {
+    font-size: 14px;
+    color: #b7a2ff;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(124, 92, 255, 0.2);
+    font-weight: bold;
+}
+
+.settings-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    color: #d0d1e0;
+    font-size: 15px;
+}
+
+/* دکمه toggle */
+.toggle-btn {
+    position: relative;
+    width: 52px;
+    height: 28px;
+    border-radius: 14px;
+    border: 0;
+    background: #3a3a5a;
+    cursor: pointer;
+    transition: background 0.25s ease;
+    padding: 0;
+}
+
+.toggle-btn.on {
+    background: #7c5cff;
+}
+
+.toggle-knob {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.25s ease;
+}
+
+.toggle-btn.on .toggle-knob {
+    transform: translateX(-24px);
+}
+
 /* Profile */
 
 .profile-box{
@@ -595,7 +858,11 @@ color:white;
     box-sizing: border-box;
     backdrop-filter: blur(4px);
 }
-
+.profile-box h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    text-align: center;
+}
 .profile-box p{
     color:#aaaec2;
     margin:14px 0;
@@ -650,6 +917,9 @@ footer{
     border-top: 1px solid #333;
     box-sizing: border-box;
     padding: 5px 8px;
+}
+.bottom-nav {
+    direction: rtl !important;
 }
 
 .bottom-nav .nav-item {
@@ -737,6 +1007,15 @@ main {
     padding-bottom: 100px;
 }
 
+#appDownloadArea,
+.notification-area,
+#guidePanel,
+#downloadBox,
+#creatorsPanel,
+#settingsPanel {
+    direction: rtl !important;
+}
+
 /* زنگوله اعلان‌های سایت */
 .notification-area {
     position: fixed;
@@ -808,11 +1087,24 @@ main {
 }
 
 .notification-close {
-    border: 0;
-    background: transparent;
+    border: 1px solid #39345e;
+    background: #292044;
     color: #aaa;
-    font-size: 23px;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 18px;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s ease;
+}
+
+.notification-close:hover {
+    background: #3a3060;
+    color: #fff;
+    border-color: #7c5cff;
 }
 
 .notification-item {
@@ -1752,15 +2044,83 @@ class="result center"
 
 <section id="profile" class="page">
 
-<h2 class="section-title">
-پروفایل 👤
-</h2>
+<div class="profile-header">
+    <h2 class="section-title">
+    پروفایل 👤
+    </h2>
+    <div class="header-buttons">
+        <button class="creators-btn" onclick="toggleCreators()">
+            سازندگان
+        </button>
+        <button class="settings-btn" onclick="toggleSettings()" aria-label="تنظیمات">
+            ⚙️
+        </button>
+    </div>
+</div>
+
+<div id="creatorsPanel" class="creators-panel">
+    <div class="settings-heading">
+        <h3>👥 سازندگان</h3>
+        <button class="settings-close" onclick="toggleCreators(false)">×</button>
+    </div>
+    
+    <div class="creator-item">
+        <span class="creator-role">🎨 طراح سایت</span>
+        <span class="creator-name">معین باقری</span>
+    </div>
+    
+    <div class="creator-item">
+        <span class="creator-role">✏️ ویرایشگر</span>
+        <span class="creator-name">متین باقری</span>
+    </div>
+    
+    <div class="creator-item">
+        <span class="creator-role">💻 برنامه‌نویس</span>
+        <span class="creator-name">متین باقری</span>
+    </div>
+</div>
+
+<div id="settingsPanel" class="settings-panel">
+    <div class="settings-heading">
+        <h3>⚙️ تنظیمات</h3>
+        <button class="settings-close" onclick="toggleSettings(false)">×</button>
+    </div>
+
+        <div class="settings-item">
+            <span>🔊 صدای افکت‌ها</span>
+            <button class="toggle-btn" id="toggleSound" onclick="toggleSetting('sound')">
+                <span class="toggle-knob"></span>
+            </button>
+        </div>
+
+        <div class="settings-item">
+            <span>🏆 صدای برد و باخت</span>
+            <button class="toggle-btn" id="toggleWinLose" onclick="toggleSetting('winLose')">
+                <span class="toggle-knob"></span>
+            </button>
+        </div>
+
+        <div class="settings-item">
+            <span>🎮 صدای بازی‌ها</span>
+            <button class="toggle-btn" id="toggleGameSound" onclick="toggleSetting('gameSound')">
+                <span class="toggle-knob"></span>
+            </button>
+        </div>
+    </div>
 
 <div class="profile-box">
 
 <h2>
 GameLand Profile
 </h2>
+
+<div class="profile-avatar-wrapper">
+    <div class="profile-avatar-container" onclick="document.getElementById('avatarInput').click()">
+<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='60' fill='%2320243d'/%3E%3Ccircle cx='60' cy='42' r='18' fill='%237c5cff'/%3E%3Cpath d='M30 100 Q30 60 60 60 Q90 60 90 100 Q90 106 82 106 L38 106 Q30 106 30 100 Z' fill='%237c5cff'/%3E%3C/svg%3E">
+        <div class="avatar-edit-icon">📷</div>
+    </div>
+    <input type="file" id="avatarInput" accept="image/*" style="display:none;" onchange="changeAvatar(event)">
+</div>
 
 <input
 id="profileName"
@@ -3317,10 +3677,12 @@ function mushroomUpdate(dt) {
             mushroomCoins++;
             mushroomScore += 10;
 
-            mushroomCoinSound.currentTime = 0;
-            mushroomCoinSound.play().catch(function(error) {
-                console.log('خطای پخش صدا:', error);
-            });
+if (settings.gameSound) {
+    mushroomCoinSound.currentTime = 0;
+    mushroomCoinSound.play().catch(function(error) {
+        console.log('خطای پخش صدا:', error);
+    });
+}
 
             mushroomUpdateHUD();
         }
@@ -3400,8 +3762,10 @@ function mushroomUpdate(dt) {
             mushroomDayTarget = newPhase;
 
             if(mushroomDayPhase === 1){
-                mushroomCricketSound.currentTime = 0;
-                mushroomCricketSound.play().catch(function(){});
+if (settings.gameSound) {
+    mushroomCricketSound.currentTime = 0;
+    mushroomCricketSound.play().catch(function(){});
+}
             } else {
                 mushroomCricketSound.pause();
                 mushroomCricketSound.currentTime = 0;
@@ -3821,8 +4185,10 @@ function atariUpdate(dt) {
         atariFireCooldown = 12;
         
         // پخش صدای شلیک
-atariShootSound.currentTime = 0;
-atariShootSound.play().catch(function(){});
+if (settings.gameSound) {
+    atariShootSound.currentTime = 0;
+    atariShootSound.play().catch(function(){});
+}
     }
 
     for (const b of atariBullets) {
@@ -3877,8 +4243,10 @@ if (hitShip) {
     atariUpdateHUD();
 
     // پخش صدای برخورد
+if (settings.gameSound) {
     atariHitSound.currentTime = 0;
     atariHitSound.play().catch(function(){});
+}
 
     if (atariLives <= 0) {
         atariEndGame();
@@ -4226,6 +4594,107 @@ document.getElementById(
 
 loadProfile();
 
+/* ===== عکس پروفایل قابل تغییر ===== */
+
+function changeAvatar(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    
+    // بررسی اینکه فایل عکس باشه
+    if (!file.type.startsWith('image/')) {
+        alert('لطفاً یه فایل عکس انتخاب کن!');
+        return;
+    }
+    
+    const reader = new FileReader();
+    
+    reader.onload = function(e) {
+        const imageData = e.target.result;
+        
+        // نمایش عکس جدید
+        document.getElementById('profileAvatar').src = imageData;
+        
+        // ذخیره توی localStorage
+        try {
+            localStorage.setItem('gameLandAvatar', imageData);
+        } catch (err) {
+            alert('عکس خیلی بزرگه! یه عکس کوچیک‌تر انتخاب کن.');
+            console.error('خطای ذخیره عکس:', err);
+        }
+    };
+    
+    reader.readAsDataURL(file);
+}
+
+function resetAvatar() {
+    localStorage.removeItem('gameLandAvatar');
+    document.getElementById('profileAvatar').src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='60' fill='%2320243d'/%3E%3Ccircle cx='60' cy='42' r='18' fill='%237c5cff'/%3E%3Cpath d='M60 60 Q60 75 35 95 L85 95 Q60 75 60 60 Z' fill='%237c5cff'/%3E%3C/svg%3E";
+}
+
+// بارگذاری عکس ذخیره‌شده وقتی صفحه لود می‌شه
+function loadSavedAvatar() {
+    const savedAvatar = localStorage.getItem('gameLandAvatar');
+    if (savedAvatar) {
+        const avatarImg = document.getElementById('profileAvatar');
+        if (avatarImg) {
+            avatarImg.src = savedAvatar;
+        }
+    }
+}
+
+// اجرای بارگذاری عکس
+loadSavedAvatar();
+
+/* ===== تنظیمات ===== */
+
+// بارگذاری تنظیمات ذخیره‌شده
+let settings = {
+    sound: localStorage.getItem('setting_sound') !== 'false',
+    winLose: localStorage.getItem('setting_winLose') !== 'false',
+    gameSound: localStorage.getItem('setting_gameSound') !== 'false'
+};
+
+function toggleCreators(force) {
+    const panel = document.getElementById('creatorsPanel');
+    const open = force === undefined ? !panel.classList.contains('open') : force;
+    panel.classList.toggle('open', open);
+
+    // بستن تنظیمات اگه باز بود
+    if (open) {
+        document.getElementById('settingsPanel').classList.remove('open');
+    }
+}
+
+function toggleSettings(force) {
+    const panel = document.getElementById('settingsPanel');
+    const open = force === undefined ? !panel.classList.contains('open') : force;
+    panel.classList.toggle('open', open);
+
+    // بستن سازندگان اگه باز بود
+    if (open) {
+        document.getElementById('creatorsPanel').classList.remove('open');
+    }
+}
+
+function toggleSetting(key) {
+    settings[key] = !settings[key];
+    localStorage.setItem('setting_' + key, settings[key]);
+    updateSettingsUI();
+}
+
+function updateSettingsUI() {
+    const soundBtn = document.getElementById('toggleSound');
+    const winLoseBtn = document.getElementById('toggleWinLose');
+    const gameSoundBtn = document.getElementById('toggleGameSound');
+
+    if (soundBtn) soundBtn.classList.toggle('on', settings.sound);
+    if (winLoseBtn) winLoseBtn.classList.toggle('on', settings.winLose);
+    if (gameSoundBtn) gameSoundBtn.classList.toggle('on', settings.gameSound);
+}
+
+// اجرای اولیه
+updateSettingsUI();
+
 /* ===== SOUND EFFECT SYSTEM ===== */
 
 // ساخت AudioContext برای تولید صدا
@@ -4245,6 +4714,7 @@ function getAudioContext() {
 // تابع پخش صدای کلیک
 function playClickSound() {
     try {
+    if (!settings.sound) return;
         const ctx = getAudioContext();
         const oscillator = ctx.createOscillator();
         const gainNode = ctx.createGain();
@@ -4271,6 +4741,7 @@ function playClickSound() {
 // تابع پخش صدای برد (اختیاری - برای بردهای بازی)
 function playWinSound() {
     try {
+        if (!settings.winLose) return;  // ← این خط
         const ctx = getAudioContext();
         const notes = [523.25, 659.25, 783.99, 1046.50]; // دو، می، سل، دو بالا
         
@@ -4318,6 +4789,7 @@ function playErrorSound() {
 // اینجا تابع جدید رو اضافه کن:
 function playLoseSound() {
     try {
+        if (!settings.winLose) return;  // ← این خط
         const ctx = getAudioContext();
         const notes = [392.00, 329.63, 261.63];
         
@@ -4364,7 +4836,7 @@ const siteNotifications = [
     },
     {
         title: "✏️ تغییرات سایت",
-        message: "اضافه شدن بازی آتاری ، اضافه شدن عکس به بخش خانه و پروفایل ، اضافه شدن شب و روز به بازی قارچ‌خور ، اضافه شدن صدای جیرجیرک در شب به بازی قارچ‌خور",
+        message: "اضافه شدن بازی آتاری ، اضافه شدن عکس به بخش خانه و پروفایل ، اضافه شدن شب و روز به بازی قارچ‌خور ، اضافه شدن صدای جیرجیرک در شب به بازی قارچ‌خور ، اضافه شدن عکس پروفایل و تنظیمات (صدا) و دکمه سازندگان در بخش پروفایل",
         date: "۱۴۰۵/۰۹/۱۵"
     }
 ];
