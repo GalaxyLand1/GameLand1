@@ -4013,6 +4013,11 @@ function endMushroomGame() {
     if (!mushroomRunning) return;
 
     mushroomRunning = false;
+    
+    if(mushroomCricketSound){
+    mushroomCricketSound.pause();
+    mushroomCricketSound.currentTime = 0;
+}
 
     if (mushroomFrame) cancelAnimationFrame(mushroomFrame);
 
@@ -4098,6 +4103,11 @@ function stopMushroomIfNeeded(nextPage) {
 
         mushroomKeys.left = false;
         mushroomKeys.right = false;
+        
+        if(mushroomCricketSound){
+    mushroomCricketSound.pause();
+    mushroomCricketSound.currentTime = 0;
+}
     }
 }
 
