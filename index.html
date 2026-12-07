@@ -813,6 +813,34 @@ color:white;
     font-size: 15px;
 }
 
+/* دکمه ریست عکس پروفایل در تنظیمات */
+.settings-reset-section {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(124, 92, 255, 0.2);
+}
+
+.btn-reset-avatar-settings {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 56, 96, 0.5);
+    background: rgba(255, 56, 96, 0.15);
+    color: #ff8fa3;
+    font-family: Tahoma;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    font-weight: bold;
+}
+
+.btn-reset-avatar-settings:hover {
+    background: rgba(255, 56, 96, 0.3);
+    color: #fff;
+    border-color: #ff3860;
+    transform: translateY(-1px);
+}
+
 /* دکمه toggle */
 .toggle-btn {
     position: relative;
@@ -2106,7 +2134,13 @@ class="result center"
                 <span class="toggle-knob"></span>
             </button>
         </div>
-    </div>
+        
+       <div class="settings-reset-section">
+    <button class="btn-reset-avatar-settings" onclick="resetAvatar()">
+        🔄 ریست کردن عکس پروفایل
+    </button>
+</div>
+</div>
 
 <div class="profile-box">
 
@@ -2116,7 +2150,7 @@ GameLand Profile
 
 <div class="profile-avatar-wrapper">
     <div class="profile-avatar-container" onclick="document.getElementById('avatarInput').click()">
-<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='60' fill='%2320243d'/%3E%3Ccircle cx='60' cy='42' r='18' fill='%237c5cff'/%3E%3Cpath d='M30 100 Q30 60 60 60 Q90 60 90 100 Q90 106 82 106 L38 106 Q30 106 30 100 Z' fill='%237c5cff'/%3E%3C/svg%3E">
+<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='60' fill='%2320243d'/%3E%3Ccircle cx='60' cy='42' r='18' fill='%237c5cff'/%3E%3Cpath d='M30 100 Q30 60 60 60 Q90 60 90 100 Q90 106 82 106 L38 106 Q30 106 30 100 Z' fill='%237c5cff'/%3E%3C/svg%3E" alt="عکس پروفایل" class="profile-avatar" id="profileAvatar">
         <div class="avatar-edit-icon">📷</div>
     </div>
     <input type="file" id="avatarInput" accept="image/*" style="display:none;" onchange="changeAvatar(event)">
@@ -4628,7 +4662,7 @@ function changeAvatar(event) {
 
 function resetAvatar() {
     localStorage.removeItem('gameLandAvatar');
-    document.getElementById('profileAvatar').src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='60' fill='%2320243d'/%3E%3Ccircle cx='60' cy='42' r='18' fill='%237c5cff'/%3E%3Cpath d='M60 60 Q60 75 35 95 L85 95 Q60 75 60 60 Z' fill='%237c5cff'/%3E%3C/svg%3E";
+    document.getElementById('profileAvatar').src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='60' fill='%2320243d'/%3E%3Ccircle cx='60' cy='42' r='18' fill='%237c5cff'/%3E%3Cpath d='M30 100 Q30 60 60 60 Q90 60 90 100 Q90 106 82 106 L38 106 Q30 106 30 100 Z' fill='%237c5cff'/%3E%3C/svg%3E";
 }
 
 // بارگذاری عکس ذخیره‌شده وقتی صفحه لود می‌شه
