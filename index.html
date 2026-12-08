@@ -4131,7 +4131,7 @@ let atariHearts = [];
 let atariSpawnTimer = 0;
 let atariHeartTimer = 0;
 let atariFireCooldown = 0;
-const atariHitSound = new Audio('hit.mp3');
+const atariHitSound = new Audio('hit.wav');
 const atariShootSound = new Audio('shoot.wav'); // اگر MP3 بود، پسوند رو عوض کن
 atariShootSound.volume = 0.4;
 atariShootSound.preload = 'auto';
@@ -4673,6 +4673,9 @@ function changeAvatar(event) {
 function resetAvatar() {
     localStorage.removeItem('gameLandAvatar');
     document.getElementById('profileAvatar').src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='60' fill='%2320243d'/%3E%3Ccircle cx='60' cy='42' r='18' fill='%237c5cff'/%3E%3Cpath d='M30 100 Q30 60 60 60 Q90 60 90 100 Q90 106 82 106 L38 106 Q30 106 30 100 Z' fill='%237c5cff'/%3E%3C/svg%3E";
+    
+    // بستن پنل تنظیمات
+    document.getElementById('settingsPanel').classList.remove('open');
 }
 
 // بارگذاری عکس ذخیره‌شده وقتی صفحه لود می‌شه
