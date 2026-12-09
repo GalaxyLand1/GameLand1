@@ -4422,6 +4422,8 @@ let atariHearts = [];
 let atariSpawnTimer = 0;
 let atariHeartTimer = 0;
 let atariFireCooldown = 0;
+let atariDamage = 0; // 0 = سالم، 1 = آسیب دیده (جون ۱)، 2 = آسیب بیشتر
+let atariFlashEffect = 0; // برای افکت نور زرد
 const atariHitSound = new Audio('hit.wav');
 const atariShootSound = new Audio('shoot.wav'); // اگر MP3 بود، پسوند رو عوض کن
 atariShootSound.volume = 0.4;
@@ -4443,6 +4445,8 @@ function atariReset() {
     atariHeartTimer = 999999;
 atariNextHeartScore = 5000;
     atariFireCooldown = 0;
+    atariDamage = 0;
+atariFlashEffect = 0;
 
     atariShip = {
         x: atariCanvas.width / 2 - 18,
@@ -4503,6 +4507,12 @@ function atariLoop(time) {
 
 function atariUpdate(dt) {
     const s = atariShip;
+    
+    // کاهش افکت نور زرد
+if (atariFlashEffect > 0) {
+    atariFlashEffect -= dt;
+    if (atariFlashEffect < 0) atariFlashEffect = 0;
+}
 
     if (atariKeys.left) s.x -= s.speed * dt;
     if (atariKeys.right) s.x += s.speed * dt;
@@ -4577,11 +4587,20 @@ if (hitShip) {
     atariAsteroids.splice(i, 1);
     atariUpdateHUD();
 
-    // پخش صدای برخورد
-if (settings.gameSound) {
-    atariHitSound.currentTime = 0;
-    atariHitSound.play().catch(function(){});
-}
+    // افکت آسیب (فقط وقتی جون آخر باشه)
+    if (atariLives === 0) {
+        // جون آخر (الان می‌میره)
+        atariDamage = 1;
+        atariFlashEffect = 60;
+    } else if (atariLives === 1) {
+        // یه کم تیره بشه (هنوز جون داره)
+        atariDamage = 0.5;
+    }
+
+    if (settings.gameSound) {
+        atariHitSound.currentTime = 0;
+        atariHitSound.play().catch(function(){});
+    }
 
     if (atariLives <= 0) {
         atariEndGame();
@@ -4715,14 +4734,23 @@ function atariDraw() {
         ctx.shadowBlur = 0;
     }
 
-    const s = atariShip;
+const s = atariShip;
+
+// اگه آسیب دیده، رنگ تیره‌تر
+if (atariDamage >= 1) {
+    ctx.fillStyle = '#1a1a1a';
+} else if (atariDamage > 0) {
+    ctx.fillStyle = '#4a3a7a';
+} else {
     ctx.fillStyle = '#7c5cff';
-    ctx.beginPath();
-    ctx.moveTo(s.x + s.w / 2, s.y);
-    ctx.lineTo(s.x + s.w, s.y + s.h);
-    ctx.lineTo(s.x, s.y + s.h);
-    ctx.closePath();
-    ctx.fill();
+}
+
+ctx.beginPath();
+ctx.moveTo(s.x + s.w / 2, s.y);
+ctx.lineTo(s.x + s.w, s.y + s.h);
+ctx.lineTo(s.x, s.y + s.h);
+ctx.closePath();
+ctx.fill();
 
     ctx.fillStyle = '#ff9b45';
     ctx.beginPath();
@@ -4731,6 +4759,24 @@ function atariDraw() {
     ctx.lineTo(s.x + s.w / 2 + 6, s.y + s.h + 10);
     ctx.closePath();
     ctx.fill();
+    
+    // افکت نور زرد (وقتی جون ۱ می‌شه)
+if (atariFlashEffect > 0) {
+    const flashAlpha = atariFlashEffect / 60;
+    const flashRadius = 35 + (1 - flashAlpha) * 25;
+    
+    const gradient = ctx.createRadialGradient(
+        s.x + s.w / 2, s.y + s.h / 2, 0,
+        s.x + s.w / 2, s.y + s.h / 2, flashRadius
+    );
+    gradient.addColorStop(0, `rgba(255, 255, 0, ${flashAlpha * 0.8})`);
+    gradient.addColorStop(1, `rgba(255, 255, 0, 0)`);
+    
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.arc(s.x + s.w / 2, s.y + s.h / 2, flashRadius, 0, Math.PI * 2);
+    ctx.fill();
+}
 
     if (!atariRunning) {
         ctx.fillStyle = 'rgba(10, 10, 25, 0.85)';
@@ -4750,6 +4796,16 @@ function atariEndGame() {
     if (!atariRunning) return;
 
     atariRunning = false;
+    
+    // افکت نور زرد رو آروم آروم کم کن (حتی بعد از باخت)
+const fadeInterval = setInterval(function() {
+    atariFlashEffect -= 1;
+    if (atariFlashEffect <= 0) {
+        atariFlashEffect = 0;
+        clearInterval(fadeInterval);
+    }
+    atariDraw();
+}, 16);
 
     if (atariFrame) cancelAnimationFrame(atariFrame);
 
