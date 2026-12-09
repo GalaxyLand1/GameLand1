@@ -873,6 +873,172 @@ color:white;
     transform: translateX(-24px);
 }
 
+/* پیام آپدیت */
+.update-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(5, 6, 15, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20000;
+    direction: rtl;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow: hidden;
+    touch-action: none;
+}
+
+.update-popup.hidden {
+    display: none !important;
+}
+
+body.popup-open {
+    overflow: hidden !important;
+    height: 100vh !important;
+    position: fixed !important;
+    width: 100% !important;
+}
+
+body.popup-open::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 19999;
+    background: transparent;
+}
+
+.update-popup-content {
+    background: linear-gradient(145deg, #1a1d3a, #14162b);
+    border: 2px solid #7c5cff;
+    border-radius: 20px;
+    padding: 30px 25px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    box-shadow:
+        0 0 30px rgba(124, 92, 255, 0.5),
+        0 20px 50px rgba(0, 0, 0, 0.7);
+    position: relative;
+    animation: popupSlide 0.4s ease;
+}
+
+@keyframes popupSlide {
+    from {
+        transform: translateY(30px) scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+/* نوار پیشرفت بالای پیام */
+.update-progress-bar {
+    position: absolute;
+    top: 10px;
+    left: 5%;
+    width: 90%;
+    height: 6px;
+    background: rgba(124, 92, 255, 0.2);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.update-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff65d5, #7c5cff);
+    border-radius: 20px 0 0 0;
+    box-shadow: 0 0 10px rgba(124, 92, 255, 0.8);
+    transition: width 0.1s linear;
+}
+
+.update-progress-fill.fade-out {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.update-progress-bar.fade-out {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+/* ضربدر - اولش مخفی، بعد از ۵ ثانیه ظاهر */
+.update-popup-close {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.update-popup-close.show {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+.update-popup-close {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid #ff3860;
+    background: rgba(255, 56, 96, 0.2);
+    color: #ff3860;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s ease;
+    line-height: 1;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.update-popup-close:hover {
+    background: #ff3860;
+    color: #fff;
+    transform: rotate(90deg);
+}
+
+.update-popup-content h3 {
+    color: #ff65d5;
+    font-size: 17px;
+    margin-bottom: 15px;
+    margin-top: 10px;
+    text-shadow: 0 0 10px rgba(255, 101, 213, 0.5);
+}
+
+.update-popup-content p {
+    color: #c4c5d8;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.update-popup-content .btn {
+    margin-top: 0;
+    color: white;
+    text-shadow: 0 0 5px currentColor;
+    box-shadow:
+        0 0 6px currentColor,
+        0 0 15px currentColor;
+    transition: 0.3s ease;
+}
+
+.update-popup-content .btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.2);
+}
+
 /* Profile */
 
 .profile-box{
@@ -1469,6 +1635,19 @@ Game<span>Land</span>
 <main>
 
 <!-- HOME -->
+
+<!-- پیام آپدیت -->
+<div id="updatePopup" class="update-popup hidden">
+    <div class="update-popup-content">
+        <div class="update-progress-bar">
+            <div class="update-progress-fill" id="updateProgressFill"></div>
+        </div>
+        <button class="update-popup-close" id="updateCloseBtn" onclick="closeUpdatePopup(false)" aria-label="بستن" style="opacity: 0; pointer-events: none;">×</button>
+        <h3>🎉  آپدیت جدید نسخه V1.0.7 منتشر شد!</h3>
+        <p>برای دیدن جزئیات اضافه شده به سایت توی این آپدیت، روی دکمه زیر بزنید :</p>
+        <button class="btn" onclick="goToUpdates()">جزئیات آپدیت</button>
+    </div>
+</div>
 
 <section id="home" class="page active">
 
@@ -2255,6 +2434,110 @@ function toggleGuide(show) {
     }
 }
 
+/* ===== پیام آپدیت (نسخه تمیز) ===== */
+
+let updatePopupCanClose = false;
+let updatePopupProgressTimer = null;
+let updatePopupCloseTimer = null;
+
+document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(function() {
+        openUpdatePopup();
+    }, 800);
+});
+
+function openUpdatePopup() {
+    const popup = document.getElementById('updatePopup');
+    const closeBtn = document.getElementById('updateCloseBtn');
+    const progressFill = document.getElementById('updateProgressFill');
+
+    if (!popup) return;
+
+    popup.classList.remove('hidden');
+    document.body.classList.add('popup-open');
+
+    closeBtn.classList.remove('show');
+    progressFill.style.width = '0%';
+
+    updatePopupCanClose = false;
+
+    if (updatePopupProgressTimer) clearInterval(updatePopupProgressTimer);
+    if (updatePopupCloseTimer) clearTimeout(updatePopupCloseTimer);
+
+    const startTime = Date.now();
+    const duration = 5000;
+
+    // نوار پیشرفت
+    updatePopupProgressTimer = setInterval(function() {
+        const elapsed = Date.now() - startTime;
+        const percent = Math.min(100, (elapsed / duration) * 100);
+        progressFill.style.width = percent + '%';
+
+        if (percent >= 100) {
+            clearInterval(updatePopupProgressTimer);
+        }
+    }, 50);
+
+// بعد از ۵ ثانیه اجازه بستن بده
+updatePopupCloseTimer = setTimeout(function() {
+    updatePopupCanClose = true;
+    closeBtn.classList.add('show');
+    clearInterval(updatePopupProgressTimer);
+    progressFill.style.width = '100%';
+    
+    // محو کردن نوار بعد از پر شدن
+    setTimeout(function() {
+        progressFill.classList.add('fade-out');
+        const bar = document.querySelector('.update-progress-bar');
+        if (bar) bar.classList.add('fade-out');
+    }, 300);
+}, duration);
+}
+
+function closeUpdatePopup(keepOnHome) {
+    const popup = document.getElementById('updatePopup');
+    if (!popup) return;
+
+    popup.classList.add('hidden');
+    document.body.classList.remove('popup-open');
+
+    if (updatePopupProgressTimer) clearInterval(updatePopupProgressTimer);
+    if (updatePopupCloseTimer) clearTimeout(updatePopupCloseTimer);
+
+    if (!keepOnHome) {
+        showPage('home');
+    }
+}
+
+// کلیک روی پس‌زمینه (فقط بعد از ۵ ثانیه)
+document.getElementById('updatePopup')?.addEventListener('click', function(e) {
+    if (e.target === this && updatePopupCanClose) {
+        closeUpdatePopup(false);
+    }
+});
+
+// Esc (فقط بعد از ۵ ثانیه)
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && updatePopupCanClose) {
+        const popup = document.getElementById('updatePopup');
+        if (popup && !popup.classList.contains('hidden')) {
+            closeUpdatePopup(false);
+        }
+    }
+});
+
+function goToUpdates() {
+    const popup = document.getElementById('updatePopup');
+    if (!popup) return;
+
+    popup.classList.add('hidden');
+    document.body.classList.remove('popup-open');
+
+    if (updatePopupProgressTimer) clearInterval(updatePopupProgressTimer);
+    if (updatePopupCloseTimer) clearTimeout(updatePopupCloseTimer);
+
+    toggleNotifications(true);
+}
 
 function showPage(id, button){
 
