@@ -2222,6 +2222,14 @@ GameLand 🎮
 <script>
 
 /* PAGE SYSTEM */
+
+/* تنظیمات (قبل از بازی‌ها) */
+let settings = {
+    sound: localStorage.getItem('setting_sound') !== 'false',
+    winLose: localStorage.getItem('setting_winLose') !== 'false',
+    gameSound: localStorage.getItem('setting_gameSound') !== 'false'
+};
+
 function showDownload() {
     // بستن بقیه پنل‌ها
     document.getElementById('guidePanel').style.display = 'none';
@@ -4695,11 +4703,6 @@ loadSavedAvatar();
 /* ===== تنظیمات ===== */
 
 // بارگذاری تنظیمات ذخیره‌شده
-let settings = {
-    sound: localStorage.getItem('setting_sound') !== 'false',
-    winLose: localStorage.getItem('setting_winLose') !== 'false',
-    gameSound: localStorage.getItem('setting_gameSound') !== 'false'
-};
 
 function toggleCreators(force) {
     const panel = document.getElementById('creatorsPanel');
